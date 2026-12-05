@@ -1,0 +1,744 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en" class="gated"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FMAS WEB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap">
+<style>
+:root{--pri2:#2563EB;--grad:#0A0A0F;--onb:#fff;--glow:0 0 0 1px rgba(37,99,235,.45),0 8px 24px rgba(37,99,235,.12);--b1:transparent;--b2:transparent;--b3:transparent;--deep:#0A0A0F;--bg:#FFFFFF;--card:#FFFFFF;--solid:#fff;--ink:#0A0A0F;--mut:#4b5563;--navy:#1D4ED8;--pri:#2563EB;--line:rgba(10,10,15,.12);--acc:#F3F4F6;--glass:rgba(255,255,255,.88);--sh:0 1px 2px rgba(10,10,15,.05),0 8px 24px rgba(10,10,15,.06);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--deep:#000;--bg:#0A0A0F;--card:#13131a;--solid:#16161e;--ink:#F5F5F7;--mut:#a1a1aa;--navy:#60A5FA;--pri:#3B82F6;--pri2:#60A5FA;--grad:#F5F5F7;--onb:#0A0A0F;--line:rgba(255,255,255,.12);--acc:#1b1b24;--glass:rgba(10,10,15,.88);--sh:0 8px 28px rgba(0,0,0,.5);--glow:0 0 0 1px rgba(96,165,250,.5),0 8px 24px rgba(59,130,246,.2);--b1:transparent;--b2:transparent;--b3:transparent;color-scheme:dark}}
+:root[data-theme="dark"]{--deep:#000;--bg:#0A0A0F;--card:#13131a;--solid:#16161e;--ink:#F5F5F7;--mut:#a1a1aa;--navy:#60A5FA;--pri:#3B82F6;--pri2:#60A5FA;--grad:#F5F5F7;--onb:#0A0A0F;--line:rgba(255,255,255,.12);--acc:#1b1b24;--glass:rgba(10,10,15,.88);--sh:0 8px 28px rgba(0,0,0,.5);--glow:0 0 0 1px rgba(96,165,250,.5),0 8px 24px rgba(59,130,246,.2);--b1:transparent;--b2:transparent;--b3:transparent;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:76px;height:100%}
+body{margin:0;color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;background:var(--bg);transition:background .4s,color .4s}
+h1,h2,.logo,.st b,.tab,.btn{font-family:Poppins,Inter,system-ui,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:var(--glass);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px;height:60px}
+.logo{font-weight:700;color:var(--ink);white-space:nowrap;letter-spacing:-.2px}
+.nav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{color:var(--mut);text-decoration:none;font-weight:500;font-size:13px;padding:7px 11px;border-radius:999px;white-space:nowrap;transition:.2s}
+.nav a:hover{color:var(--ink);background:var(--acc)}
+.nav a.on{color:var(--onb)}
+.ib{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 12px;cursor:pointer;font-size:13px;font-family:inherit;transition:.2s}
+.ib:hover{border-color:var(--pri)}
+.v{display:none;padding:28px 0 48px}.v.on{display:block;animation:in .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+h1{font-size:clamp(26px,4.5vw,38px);margin:0 0 8px;line-height:1.15;font-weight:700;letter-spacing:-.5px}
+h2{color:var(--ink);margin:0 0 4px;font-size:24px;font-weight:600;letter-spacing:-.3px}.sub{color:var(--mut);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--sh);transition:transform .25s,box-shadow .25s,border-color .25s}
+.g>.card:hover,.bento>.card:hover{transform:translateY(-3px);box-shadow:var(--glow)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.bento{grid-template-columns:repeat(2,1fr)}}
+.w2{grid-column:span 2}
+.hero{grid-column:span 2;grid-row:span 2;min-height:270px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;box-shadow:var(--sh)}
+
+.hc{position:relative;z-index:1}.hero p{color:var(--mut);margin:0 0 16px;max-width:420px}
+.chip{align-self:flex-start;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--acc);border:1px solid var(--line);color:var(--navy);margin-bottom:12px}
+.hero .row{max-width:340px}
+.btn.gl{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.g2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));margin-bottom:12px}
+.st{display:flex;flex-direction:column;justify-content:center;font-size:13px;color:var(--mut)}.st b{display:block;font-size:32px;font-weight:700;color:var(--navy);line-height:1.1}
+.qk{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.qk a{padding:7px 13px;border-radius:999px;background:var(--acc);color:var(--navy);text-decoration:none;font-weight:600;font-size:13px;transition:.2s}.qk a:hover{background:var(--pri);color:#fff}
+.btn{border:0;border-radius:12px;padding:9px 15px;font-weight:600;font-size:13px;cursor:pointer;background:var(--grad);color:var(--onb);text-decoration:none;display:inline-block;text-align:center;transition:.25s;position:relative;overflow:hidden;box-shadow:0 2px 8px rgba(10,10,15,.18)}
+.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}.btn.o{background:var(--acc);color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 15px;border-radius:999px;font-weight:500;font-size:13px;cursor:pointer;transition:.2s}
+.tab:hover{border-color:var(--pri)}.tab.on{background:var(--grad);color:var(--onb);border-color:transparent}
+.bar{height:8px;background:var(--acc);border-radius:9px;overflow:hidden;margin:6px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563EB,#60a5fa);border-radius:9px;transform-origin:left;}
+.mod h3{margin:0 0 2px;font-size:15px;font-family:Poppins,Inter,sans-serif;font-weight:600}.mod small,.mut{color:var(--mut)}
+.row{display:flex;gap:8px;margin-top:10px}.row .btn{flex:1}
+.res a{display:block;font-size:13px;color:var(--navy);margin-top:6px;text-decoration:none}
+label{display:block;font-size:12px;color:var(--mut);margin:8px 0 3px;font-weight:500}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:11px;font:inherit;font-size:14px;transition:.2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pri);box-shadow:0 0 0 3px rgba(37,99,235,.18)}
+.out{margin-top:12px;font-size:14px}.out div{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.out b{color:var(--navy);text-align:right;white-space:pre-line;word-break:break-all}
+.calc{display:grid;gap:14px;grid-template-columns:minmax(0,380px) 1fr}@media(max-width:760px){.calc{grid-template-columns:1fr}}
+.scr{background:var(--acc);border-radius:14px;padding:10px 14px;text-align:right;margin-bottom:10px;min-height:80px}
+.scr .ex{color:var(--mut);font-size:14px;min-height:20px;word-break:break-all}.scr .rs{font-size:28px;font-weight:600;color:var(--navy);word-break:break-all;font-family:Poppins,Inter,sans-serif}
+.keys{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.k{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:11px;padding:11px 0;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;transition:.15s}
+.k:hover{background:var(--acc)}.k:active{transform:scale(.96)}.k.op{color:var(--navy)}.k.eq{background:var(--grad);color:var(--onb);border-color:transparent}.k.cl{color:#e5484d}
+.hist div{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+a.ai{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--sh);transition:.25s}
+a.ai:hover{border-color:var(--pri);transform:translateY(-2px)}a.ai b{display:block;color:var(--navy);font-size:18px;font-family:Poppins,Inter,sans-serif}
+#pal{position:fixed;inset:0;background:rgba(5,10,20,.55);display:none;align-items:flex-start;justify-content:center;padding-top:12vh;z-index:40}
+#pal.on{display:flex}#pal .card{width:min(520px,92vw);background:var(--solid)}#pl{max-height:50vh;overflow:auto;margin-top:8px}
+#pl div{padding:9px 10px;border-radius:10px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:14px}#pl div:hover,#pl div.s{background:var(--acc)}
+.flash{outline:2px solid var(--pri)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,10px);background:var(--deep);color:#fff;padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:50;border:1px solid rgba(255,255,255,.15)}#toast.s{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:18px 0;color:var(--mut);font-size:13px;text-align:center}
+
+
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.18)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes flow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.25);opacity:1}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{from{opacity:0;transform:translateY(-10px) scale(.96)}to{opacity:1;transform:none}}
+
+#pal.on .card{animation:pop .25s cubic-bezier(.2,.7,.2,1)}
+.btn:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s}
+.btn:hover:after{transform:translateX(120%)}.btn:active{transform:scale(.97)}
+.st b{background:linear-gradient(135deg,var(--navy),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tab:active,.ib:active{transform:scale(.95)}
+.mod h3:hover{color:var(--pri2)}
+
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+.bn{display:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--solid);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.bn a,.bn button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font:500 11px Inter,system-ui,sans-serif;color:var(--mut);text-decoration:none;background:none;border:0;padding:6px 0;border-radius:12px;cursor:pointer}
+.bn i{font-style:normal;font-size:19px;line-height:1}.bn a.on{color:var(--navy);background:var(--acc)}
+#more{display:none;position:fixed;inset:0;z-index:35;background:rgba(5,10,20,.5);align-items:flex-end}#more.on{display:flex}
+.sheet{width:100%;background:var(--solid);border-radius:22px 22px 0 0;padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.mg a,.mg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 6px;border-radius:14px;background:var(--acc);color:var(--ink);text-decoration:none;font:500 12px Inter,system-ui,sans-serif;border:0;cursor:pointer;text-align:center}
+@media(min-width:761px){#more{display:none!important}}
+@media(max-width:760px){.bn[data-on="1"]{display:flex}.nav{display:none!important}.top .logo{margin-right:auto}.w{padding:0 14px}.v{padding:20px 0 96px}h2{font-size:21px}input,select,textarea{font-size:16px}.btn{min-height:42px}.k{padding:14px 0;font-size:15px}#gr .g2{grid-template-columns:1fr 1fr auto!important}#gr .g2 input[data-n]{grid-column:1/-1}footer{padding-bottom:84px}}
+
+/* ===== FMAS motion system ===== */
+.nav{position:relative}.nav a{position:relative;z-index:1}
+#ind{position:absolute;left:0;top:50%;height:30px;margin-top:-15px;border-radius:999px;background:var(--grad);box-shadow:0 2px 8px rgba(10,10,15,.2);transition:transform .45s cubic-bezier(.2,.8,.2,1),width .45s cubic-bezier(.2,.8,.2,1);opacity:0;z-index:0;pointer-events:none}
+header{transition:background .3s,box-shadow .3s;view-transition-name:hdr}
+header.sc{background:var(--solid);box-shadow:0 8px 28px rgba(23,16,34,.14)}
+#sp{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--pri);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.bn{view-transition-name:bn}.bn a{position:relative}
+.bn a:before{content:"";position:absolute;top:-6px;left:28%;right:28%;height:3px;border-radius:0 0 3px 3px;background:var(--pri);transform:scaleX(0);transition:transform .3s}
+.bn a.on:before{transform:scaleX(1)}.bn a.on i{animation:bump .45s}
+@keyframes bump{50%{transform:translateY(-3px) scale(1.18)}}
+.rv{opacity:0;will-change:opacity,transform;transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),clip-path .9s cubic-bezier(.2,.7,.2,1)}
+.rv-u{transform:translateY(26px)}.rv-l{transform:translateX(-30px)}.rv-r{transform:translateX(30px)}.rv-s{transform:scale(.92)}
+.rv-c{transform:translateY(16px);clip-path:inset(0 100% 0 0 round 22px)}
+.rv.in{opacity:1;transform:none}.rv-c.in{clip-path:inset(0 0 0 0 round 22px)}
+html.vt .v.on{animation:none}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root){animation:vo .2s both}::view-transition-new(root){animation:vi .4s both}
+@keyframes vo{to{opacity:0;transform:translateY(-10px)}}@keyframes vi{from{opacity:0;transform:translateY(16px)}}
+::view-transition-group(hdr),::view-transition-group(bn){animation:none}
+.hg{position:absolute;inset:-30% -10%;z-index:0;background:radial-gradient(circle,rgba(10,10,15,.10) 1px,transparent 1.5px);background-size:22px 22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fo{position:absolute;z-index:0;pointer-events:none;perspective:700px}
+.fo i{display:block;font-style:normal;animation:fl 7s ease-in-out infinite alternate}
+@keyframes fl{from{transform:translateY(-8px) rotate(-3deg)}to{transform:translateY(10px) rotate(4deg)}}
+.gl{font:600 64px Poppins,sans-serif;color:rgba(37,99,235,.2)}.gl.sm{font-size:40px}
+.orb{width:54px;height:54px;border-radius:50%;border:2px solid rgba(37,99,235,.4);animation-duration:9s}
+.cube{width:64px;height:64px;position:relative;transform-style:preserve-3d;animation:cr 22s linear infinite}
+@keyframes cr{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.cube b{position:absolute;inset:0;display:grid;place-items:center;font:600 26px Poppins,sans-serif;color:var(--navy);border:1px solid rgba(37,99,235,.45);background:rgba(37,99,235,.05);transform:var(--r) translateZ(32px)}
+.hero.pz .hg,.hero.pz .fo i,.hero.pz .cube{animation-play-state:paused}
+@media(max-width:760px){.hm{display:none}.gl{font-size:44px}}
+.ft{margin-top:24px;position:relative;background:var(--card);color:var(--ink);border-top:1px solid var(--line);padding:46px 0 calc(30px + env(safe-area-inset-bottom,0px));text-align:center;font-size:14px}
+.ft:before{content:"";position:absolute;top:-1px;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#2563EB,transparent)}
+.ftw{position:relative}
+.ftb{display:flex;align-items:center;justify-content:center;gap:10px;font:700 20px Poppins,Inter,sans-serif;letter-spacing:.5px}
+.mono{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--grad);font:700 18px Poppins,sans-serif;color:var(--onb)}
+.ftt{color:var(--mut);margin:10px auto 0;max-width:440px}
+.ftn{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:18px 0}
+.ftn a{position:relative;color:var(--ink);text-decoration:none;padding:4px 0;transition:color .25s,transform .25s}
+.ftn a:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--navy);transform:scaleX(0);transition:transform .3s}
+.ftn a:hover{color:var(--navy);transform:translateY(-1px)}.ftn a:hover:after{transform:scaleX(1)}
+.ftd{height:1px;width:min(420px,70%);margin:20px auto;background:var(--line)}
+.ftc{margin:0;color:var(--mut);font-size:13px}.ftm{margin:6px 0 0;color:var(--ink);font-size:13px}.ftx{margin:10px 0 0;color:var(--mut);font-size:12px}
+.ht{display:inline-block;color:var(--navy)}.ft:hover .ht{animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}30%{transform:scale(1.3)}60%{transform:scale(1.1)}}
+@media(max-width:760px){.ft{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+.pg{font:600 14px Poppins,Inter,sans-serif;color:var(--navy);padding-left:10px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+.pg.sw{animation:pgin .35s cubic-bezier(.2,.7,.2,1)}@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:761px) and (max-width:1000px){.pg{display:none}}
+@media(max-width:760px){.top .logo{margin-right:0}.pg{margin-right:auto}}
+
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:opacity .6s ease,transform .8s cubic-bezier(.7,0,.2,1)}
+#splash.out{opacity:0;transform:translateY(-100%);pointer-events:none}
+.sp-in{text-align:center;padding:24px;max-width:92vw}
+.sp-mono{width:68px;height:68px;font-size:32px;border-radius:22px;margin-bottom:18px;animation:pop2 .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop2{from{transform:scale(.4) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.sp-t{display:flex;justify-content:center;overflow:hidden;font:700 clamp(40px,11vw,78px)/1.15 Poppins,Inter,sans-serif;letter-spacing:2px;color:var(--ink)}
+.sp-t span{display:inline-block;animation:ltr .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 250ms)}
+.sp-t .b{color:var(--navy)}.sp-t .gap{width:.35em}
+@keyframes ltr{from{transform:translateY(110%) rotate(8deg);opacity:0}to{transform:none;opacity:1}}
+.sp-s{color:var(--navy);font-weight:600;margin:6px 0 0;animation:fu .7s .95s both}
+.sp-d{color:var(--mut);max-width:440px;margin:10px auto 0;animation:fu .7s 1.15s both}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.sp-bar{width:180px;height:3px;background:var(--acc);border-radius:3px;margin:26px auto 0;overflow:hidden}
+.sp-bar i{display:block;height:100%;background:var(--pri);transform:scaleX(0);transform-origin:left;animation:fillb 2s .3s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes fillb{to{transform:scaleX(1)}}
+.w4{grid-column:1/-1}
+.ab-t{font:600 18px Poppins,Inter,sans-serif}.about p{margin:8px 0 0;color:var(--mut);max-width:760px}
+.fx{display:block;text-decoration:none;color:inherit}.fx i{display:block;font-style:normal;font-size:26px;margin-bottom:8px}
+.fx b{display:block;font:600 15px Poppins,Inter,sans-serif;color:var(--ink)}.fx span{color:var(--mut);font-size:13px}
+.fx em{display:block;font-style:normal;color:var(--navy);font-weight:600;font-size:13px;margin-top:10px;transition:transform .25s}.fx:hover em{transform:translateX(4px)}
+html,body{overflow-x:clip}
+.rv-l{transform:translateX(-22px)}.rv-r{transform:translateX(22px)}
+
+/* header: brand row + tab row */
+.pg{margin-right:auto}.navrow{padding-bottom:8px}
+.nav{flex:none;width:100%;gap:4px;-webkit-overflow-scrolling:touch}
+.nav a{display:inline-flex;align-items:center;padding:8px 14px}
+.nav a i{font-style:normal;margin-right:6px;font-size:15px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nav a:hover i{transform:translateY(-2px) scale(1.2)}.nav a.on i{animation:bump .5s}
+#ind{height:34px;margin-top:-17px;transition:transform .55s cubic-bezier(.34,1.35,.5,1),width .55s cubic-bezier(.34,1.35,.5,1)}
+html{scroll-padding-top:112px}
+@media(min-width:761px) and (max-width:1000px){.pg{display:inline!important}}
+@media(max-width:760px){.nav{display:flex!important}.bn,#more{display:none!important}.v{padding:20px 0 40px}.ft{padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}.nav a{padding:8px 12px;font-size:13px}.pg{max-width:36vw}}
+
+/* ===== professional header / logo ===== */
+.top{height:68px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:25px;font-weight:700;letter-spacing:.6px;color:var(--ink);margin-right:8px}
+.logo .mono.lg{width:40px;height:40px;font-size:22px;border-radius:12px}
+.logo .lt{background:linear-gradient(135deg,var(--ink),var(--navy));-webkit-background-clip:text;background-clip:text;color:transparent}
+.ib{font-weight:500;letter-spacing:.2px}
+.bn a,.bn button{padding:11px 0;font-size:12px;font-weight:600;letter-spacing:.2px}
+.fx b{font-size:16px;margin-bottom:2px}
+.mg a,.mg button{padding:18px 6px;font-size:13px;font-weight:600}
+@media(max-width:760px){.top{height:60px}.logo{font-size:21px;gap:9px}.logo .mono.lg{width:34px;height:34px;font-size:18px;border-radius:10px}}
+@media(max-width:760px){.pg{display:none}.top .logo{margin-right:auto}}
+@media(max-width:380px){.logo{font-size:19px}.logo .mono.lg{width:30px;height:30px;font-size:16px}}
+
+/* ===== graphing calculator ===== */
+.gp{display:grid;gap:14px;grid-template-columns:minmax(0,340px) 1fr;align-items:start}
+.gr2{display:flex;gap:8px;align-items:center;margin-top:8px}.gr2 input{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.gdot{flex:none;width:26px;height:26px;border-radius:50%;border:3px solid var(--c);background:var(--c);cursor:pointer;padding:0;transition:.2s}.gdot.off{background:transparent}
+.gx{padding:6px 11px;line-height:1;font-size:16px}
+.gerr{color:#e5484d;font-size:12px;margin:3px 0 0 34px;min-height:0}.gerr:empty{display:none}
+.gtool{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:13px}.gbtns{display:flex;gap:6px;flex-wrap:wrap}
+#gp-cv{width:100%;height:540px;display:block;touch-action:none;border-radius:12px;border:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none}#gp-cv.drag{cursor:grabbing}
+.qk a[data-q]{cursor:pointer;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:500}
+.gd{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.out span{text-align:left}
+@media(max-width:860px){.gp{grid-template-columns:1fr}.gmain{order:-1}#gp-cv{height:380px}}
+
+/* ===== account gate, header chip, profile ===== */
+html.gated{overflow:hidden!important}
+#gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--bg);padding:20px;overflow:auto;transition:opacity .5s,transform .6s cubic-bezier(.2,.7,.2,1)}
+#gate:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(37,99,235,.14) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);mask-image:radial-gradient(circle at 50% 40%,#000,transparent 70%);pointer-events:none}
+#gate.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.gt-card{position:relative;width:min(440px,100%);text-align:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:34px 28px 26px;box-shadow:var(--sh)}
+.gt-card .mono{width:60px;height:60px;font-size:28px;border-radius:18px;margin-bottom:14px}
+.gt-card h1{font-size:30px;margin:0;letter-spacing:.5px}
+.gt-s{color:var(--navy);font-weight:600;margin:4px 0 20px;font-size:14px}
+.gt-b{min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.gt-b p{margin:0;color:var(--mut);font-size:14px;max-width:340px}
+.gt-b h3{margin:0;font:600 18px Poppins,Inter,sans-serif}
+.gt-av{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
+.gt-spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--acc);border-top-color:var(--pri);animation:spin .8s linear infinite}
+.gt-card .btn{width:100%;padding:12px 15px;font-size:15px;margin-top:6px}
+.gt-ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;text-align:left;font-size:13px;color:var(--mut)}
+.gt-ul li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pri);margin-right:10px;vertical-align:middle}
+.acct{display:inline-flex;align-items:center;gap:8px;padding:3px 13px 3px 3px;font-weight:600}
+.acct img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:var(--acc)}.acct img[hidden]{display:none}
+.acct #ac-n{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pf{display:grid;gap:14px;grid-template-columns:300px 1fr;align-items:start}
+.pf-id{text-align:center;position:sticky;top:130px}
+.pf-av{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid var(--line);background:var(--acc);margin:4px auto 10px;display:block}.pf-av[hidden]{display:none}
+.pf-n{font:700 20px Poppins,Inter,sans-serif;word-break:break-word}
+.pf-id .chip{align-self:center;display:inline-block;margin:10px 0 0}
+.pf-st{margin-top:14px;font-size:12px;color:var(--mut);padding:8px 10px;border-radius:10px;background:var(--acc)}
+.pf-st.ok{color:#15803d}.pf-st.warn{color:#b45309}.pf-st.bad{color:#e5484d}
+.pgrid{display:grid;gap:4px 14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.pstat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:10px}
+.pstat div{background:var(--acc);border-radius:14px;padding:12px;font-size:12px;color:var(--mut)}.pstat b{display:block;font:700 22px Poppins,Inter,sans-serif;color:var(--navy)}
+.pf .card>b:first-child{font:600 16px Poppins,Inter,sans-serif;display:block}
+.pf .sm{font-size:13px;color:var(--mut);margin:6px 0 0}
+@media(max-width:860px){.pf{grid-template-columns:1fr}.pf-id{position:static}}
+@media(max-width:760px){#wl{max-width:78%}}
+@media(max-width:760px){.acct #ac-n{display:none}.acct{padding:3px}.top{gap:6px}.ib{padding:7px 10px}}
+</style></head><body>
+<div id="splash" aria-hidden="true"><div class="sp-in"><span class="mono sp-mono">F</span><div class="sp-t"><span style="--i:0">F</span><span style="--i:1">M</span><span style="--i:2">A</span><span style="--i:3">S</span><span class="gap"></span><span class="b" style="--i:5">W</span><span class="b" style="--i:6">E</span><span class="b" style="--i:7">B</span></div><p class="sp-s">Financial Mathematics &amp; Applied Statistics</p><p class="sp-d">Your complete academic companion – modules, notes, calculators, GPA and AI tools in one place.</p><div class="sp-bar"><i></i></div></div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-label="Sign in"><div class="gt-card"><span class="mono">F</span><h1>FMAS WEB</h1><p class="gt-s">Financial Mathematics &amp; Applied Statistics</p><div class="gt-b" id="gt-b"></div>
+<ul class="gt-ul"><li>Your GPA, progress and graphs are saved to your account</li><li>Your data is private: other students cannot see it</li><li>Sign in once, continue on any device</li></ul></div></div>
+<header><div class="w top"><a class="logo" href="#home" aria-label="FMAS WEB home"><span class="mono lg">F</span><span class="lt">FMAS WEB</span></a><span id="pg" class="pg"></span>
+<button class="ib acct" id="acct" aria-label="My profile"><img id="ac-av" alt="" hidden><span id="ac-n">Profile</span></button><button class="ib" id="sb">Search</button><button class="ib" id="th">Theme</button></div><div class="w navrow"><nav class="nav" id="nav"></nav></div><div id="sp"></div></header>
+<main class="w">
+<div class="v" id="v-home"><div class="bento">
+<div class="hero"><div class="hg"></div>
+<div class="fo" data-d="-24" style="right:7%;top:20%"><div class="cube"><b style="--r:rotateY(0deg)">π</b><b style="--r:rotateY(90deg)">∑</b><b style="--r:rotateY(180deg)">∫</b><b style="--r:rotateY(270deg)">√</b><b style="--r:rotateX(90deg)">∞</b><b style="--r:rotateX(-90deg)">%</b></div></div>
+<div class="fo" data-d="40" style="right:32%;top:56%"><i class="gl">∑</i></div><div class="fo hm" data-d="-30" style="left:5%;top:12%"><i class="gl">∫</i></div>
+<div class="fo" data-d="60" style="right:6%;bottom:14%"><i class="orb"></i></div><div class="fo hm" data-d="30" style="left:44%;top:8%"><i class="gl sm">π</i></div>
+<div class="hc"><span class="chip">FMAS Academic Dashboard</span><h1 id="wl">Welcome to FMAS WEB</h1><p>Modules, notes, calculators and AI tools for Financial Mathematics &amp; Applied Statistics – all in one place.</p><div class="row"><a class="btn" href="#modules">Browse modules</a><a class="btn gl2" href="#gpa" style="background:var(--acc);color:var(--ink);border:1px solid var(--line);box-shadow:none">GPA calculator</a></div></div></div>
+<div id="stats" style="display:contents"></div>
+<div class="card w4 about"><span class="ab-t">About FMAS WEB</span><p>FMAS WEB is a student-built academic portal for Financial Mathematics &amp; Applied Statistics. Find your modules year by year and semester by semester, open lecture notes and past papers, use built-in scientific, statistics, finance and calculus tools, plan your GPA and jump to your favourite AI assistants – all in one clean place.</p></div>
+<a class="card fx" href="#modules"><b>Modules &amp; Notes</b><span>Year 1–4, semester by semester</span><em>Open →</em></a>
+<a class="card fx" href="#calc"><b>Calculators</b><span>Scientific, graphing, statistics, finance, calculus</span><em>Open →</em></a>
+<a class="card fx" href="#gpa"><b>GPA Planner</b><span>Semester, cumulative and target GPA</span><em>Open →</em></a>
+<a class="card fx" href="#ai"><b>AI Tools</b><span>ChatGPT, Gemini, Claude, Copilot</span><em>Open →</em></a>
+<div class="card w2"><b>Degree progress</b><div id="prog" style="margin-top:10px"></div></div>
+<div class="card w2"><b>Upcoming exams</b><div id="exm" class="out"></div></div>
+<div class="card w2"><b>Recently added</b><div id="rec" class="res" style="margin-top:6px"></div></div>
+<div class="card w2"><b>Quick access</b><div id="quick" class="qk"></div></div>
+</div></div>
+<div class="v" id="v-degree"><h2>FMAS Degree</h2><p class="sub">BSc (Hons) in Financial Mathematics and Applied Statistics</p>
+<div class="g"><div class="card"><b>Overview</b><p class="mut">Combines mathematical finance, probability, statistical modelling and data analysis. Replace with the official programme description.</p></div>
+<div class="card"><b>Core streams</b><p class="mut">Financial Mathematics · Applied Statistics · Probability &amp; Stochastic Processes · Data Analysis</p></div>
+<div class="card"><b>Career paths</b><p class="mut">Actuarial science, risk management, banking &amp; investment, quantitative analysis, data science.</p></div>
+<div class="card"><b>Structure</b><p class="mut">4 years · 8 semesters. See the Modules page for the year and semester breakdown (programme structure).</p></div>
+<div class="card"><b>Objectives</b><p class="mut">Build strong foundations in mathematics, statistics and finance, and apply them to real financial and data problems. (Sample text – replace with official objectives.)</p></div>
+<div class="card"><b>Skills you will develop</b><p class="mut">Quantitative modelling · Statistical inference · Risk analysis · Programming (R/Python) · Data analysis · Research &amp; communication</p></div>
+<div class="card"><b>Academic pathway</b><p class="mut">Foundation maths and statistics (Y1) → Core theory and finance (Y2) → Advanced modelling (Y3) → Research project and specialisation (Y4).</p></div>
+<div class="card"><b>Specialization areas</b><p class="mut">Actuarial &amp; risk · Quantitative finance · Applied statistics &amp; data science (sample).</p></div></div></div>
+<div class="v" id="v-modules"><h2>Modules, Notes &amp; Past Papers</h2><p class="sub">Tick modules you have completed to track progress.</p>
+<div class="tabs" id="yt"></div><div class="tabs" id="st2"></div><div class="g" id="mods"></div></div>
+<div class="v" id="v-calc"><h2>Scientific Calculator</h2><p class="sub">Keyboard supported. Deg/Rad switch included.</p>
+<div class="calc"><div class="card"><div class="scr"><div class="ex" id="ex"></div><div class="rs" id="rs">0</div></div><div class="keys" id="keys"></div></div>
+<div class="card"><b>History</b> <button class="btn o" style="float:right;padding:3px 10px" id="clh">Clear</button><div class="hist" id="hist" style="margin-top:8px"></div></div></div></div>
+<div class="v" id="v-graph"><h2>Graphing Calculator</h2><p class="sub">Type any function of x, for example x^2, 2x+1, sin(x), ln(x), 1/x or abs(x). Drag to move, scroll or pinch to zoom, hover to trace.</p>
+<div class="gp"><div class="card gside"><b>Functions</b><div id="gp-list"></div><div class="row"><button class="btn o" id="gp-add">+ Add function</button></div><label>Quick add</label><div class="qk" id="gp-q"></div><label style="margin-top:14px">Key points in view</label><div class="out" id="gp-out"></div></div>
+<div class="card gmain"><div class="gtool"><span id="gp-co" class="mut">x = 0,  y = 0</span><span class="gbtns"><button class="ib" id="gp-zi">Zoom in</button><button class="ib" id="gp-zo">Zoom out</button><button class="ib" id="gp-rs">Reset view</button></span></div><canvas id="gp-cv" aria-label="Function graph"></canvas></div></div></div>
+<div class="v" id="v-stats"><h2>Statistics &amp; Probability</h2><p class="sub">Enter values separated by spaces or commas.</p><div class="g" id="g-stats"></div></div>
+<div class="v" id="v-finance"><h2>Financial Mathematics Tools</h2><p class="sub">Rates are in percent (%).</p><div class="g" id="g-finance"></div></div>
+<div class="v" id="v-calculus"><h2>Calculus &amp; Linear Algebra</h2><p class="sub">Use x as the variable: e.g. x^2*sin(x), sqrt(x), exp(x), ln(x). Matrices: rows separated by ;</p><div class="g" id="g-calculus"></div></div>
+<div class="v" id="v-gpa"><h2>GPA Calculator</h2><p class="sub">Semester GPA, cumulative GPA and a target planner. Check the grade scale with your university handbook.</p>
+<div class="g"><div class="card" style="grid-column:1/-1"><b>Semester GPA</b><label>Semester</label><select id="gs"></select><label style="margin-top:12px">Module · Credits · Grade</label><div id="gr"></div><div class="row"><button class="btn o" id="gadd">+ Add module</button><button class="btn" id="gcalc">Calculate &amp; save</button></div><div class="out" id="go"></div></div>
+<div class="card"><b>Cumulative GPA</b><div class="out" id="gc"></div></div>
+<div class="card"><b>Target planner</b><label>Target CGPA</label><input id="tg" value="3.5"><label>Credits still to complete</label><input id="tr" value="60"><div class="row"><button class="btn" id="tgo">Required GPA</button></div><div class="out" id="to"></div></div></div></div>
+<div class="v" id="v-profile"><h2>My Profile</h2><p class="sub">Your personal space. Everything on this page is saved privately to your account.</p>
+<div class="pf"><div class="card pf-id"><img id="pf-av" class="pf-av" alt="" hidden><div class="pf-n" id="pf-name"></div><div class="mut" id="pf-sub" style="font-size:13px"></div><span class="chip" id="pf-role"></span><div class="pf-st" id="pf-sync"></div></div>
+<div style="display:grid;gap:14px"><div class="card"><b>Personal details</b><p class="sm">Shown only to you. Your display name is used to greet you on the home page.</p>
+<div class="pgrid"><div><label for="pf-nick">Display name</label><input id="pf-nick" maxlength="40" autocomplete="off" placeholder="e.g. Nimal"></div><div><label for="pf-reg">Registration / index number</label><input id="pf-reg" maxlength="30" autocomplete="off" placeholder="e.g. FMAS/2023/045"></div><div><label for="pf-batch">Batch / intake</label><input id="pf-batch" maxlength="20" autocomplete="off" placeholder="e.g. 2023/2024"></div><div><label for="pf-year">Current year</label><select id="pf-year"><option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option></select></div><div><label for="pf-sem">Current semester</label><select id="pf-sem"><option value="1">Semester 1</option><option value="2">Semester 2</option></select></div><div><label for="pf-goal">Target CGPA</label><input id="pf-goal" inputmode="decimal" maxlength="4" placeholder="e.g. 3.5"></div></div>
+<div class="row"><button class="btn" id="pf-save">Save profile</button></div></div>
+<div class="card"><b>My progress</b><div class="pstat" id="pf-stats"></div></div>
+<div class="card"><b>Privacy &amp; data</b><p class="sm">Your profile, completed modules, GPA records and saved graph functions are stored under your own account. Other students cannot see them. You can download a copy or clear them at any time.</p>
+<div class="row" style="flex-wrap:wrap"><button class="btn o" id="pf-exp">Download my data</button><button class="btn o" id="pf-rst">Reset my progress</button></div></div></div></div></div>
+<div class="v" id="v-module"><div id="md"></div></div>
+<div class="v" id="v-ai"><h2>AI Platform Switcher</h2><p class="sub">Jump to your preferred assistant.</p><div class="g">
+<a class="ai" href="https://chatgpt.com" target="_blank" rel="noopener"><b>ChatGPT</b><span class="mut">OpenAI</span></a>
+<a class="ai" href="https://gemini.google.com" target="_blank" rel="noopener"><b>Gemini</b><span class="mut">Google</span></a>
+<a class="ai" href="https://claude.ai" target="_blank" rel="noopener"><b>Claude</b><span class="mut">Anthropic</span></a>
+<a class="ai" href="https://copilot.microsoft.com" target="_blank" rel="noopener"><b>Copilot</b><span class="mut">Microsoft</span></a></div></div>
+<div class="v" id="v-admin"><h2>Admin Dashboard</h2><p class="sub">Owner only. Uploaded files and links are stored on this site and shown to every visitor – nobody else can change them.</p>
+<div class="g"><div class="card"><b>Add note / past paper</b><label>Module</label><select id="am"></select><label>Type</label><select id="at"><option>Lecture Notes</option><option>Tutorial</option><option>Past Paper</option><option>Model Paper</option><option>Reference</option></select>
+<label>Title</label><input id="ati" placeholder="e.g. Lecture 1 – Limits"><label>Upload file (PDF, image…)</label><input id="af" type="file" accept=".pdf,image/*,.txt,.md,.csv"><label>…or paste an https:// link</label><input id="au" placeholder="https://..."><div class="row"><button class="btn" id="aadd">Add resource</button></div></div>
+<div class="card"><b>Drive folder links per semester</b><div id="dl"></div></div></div>
+<div class="card" style="margin-top:12px"><b>Upcoming exams</b><div class="g"><div><label>Module</label><select id="em"></select></div><div><label>Date</label><input type="date" id="ed"></div></div><div class="row"><button class="btn" id="eadd">Add exam</button></div><div id="el" class="res"></div></div>
+<div class="card" style="margin-top:12px"><b>Resources</b><div id="rl" class="res"></div></div>
+</div>
+</main><footer class="ft"><div class="w ftw"><div class="ftb"><span class="mono">F</span>FMAS WEB</div><p class="ftt">Financial Mathematics &amp; Applied Statistics – your academic companion.</p>
+<nav class="ftn"><a href="#home">Home</a><a href="#degree">Degree</a><a href="#modules">Modules</a><a href="#calc">Calculator</a><a href="#graph">Graph</a><a href="#gpa">GPA</a><a href="#ai">AI Tools</a></nav><div class="ftd"></div>
+<p class="ftc">© 2026 FMAS Academic Portal. All rights reserved.</p><p class="ftx">Student-built academic portal</p></div></footer>
+<nav class="bn" id="bn"></nav><div id="more"></div>
+<div id="pal"><div class="card"><input id="pi" placeholder="Search modules, tools, pages…"><div id="pl"></div></div></div><div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),2200)};
+/* Optional hard-coded Drive links: DRIVE.Y1S1={notes:"https://...",papers:"https://..."} */
+/* LAUNCH SETTINGS: ADMIN=false hides the admin area from users. Set true only while preparing content. */
+const ADMIN=false;
+/* Content shown to everyone: SEED = {m:"Calculus I",y:"Lecture Notes",t:"Lecture 1",u:"https://..."}, EXAMS = {m:"Calculus I",d:"2027-01-20"} */
+const SEED=[],EXAMS=[];
+const DRIVE={};
+const RM_={res:[],exm:[],drv:{}},RES=()=>SEED.concat(RM_.res),EXL=()=>EXAMS.concat(RM_.exm);
+const MODS={"Y1S1": ["Accounting", "Calculus I", "Discrete Mathematics", "Probability and Distributions", "Communication Skills"], "Y1S2": ["Introduction to Programming", "Microeconomics", "Statistical Packages", "Statistical Inference", "English for Academic Purposes"], "Y2S1": ["Calculus II", "Linear Algebra", "Regression Analysis", "Macroeconomics", "Financial Accounting"], "Y2S2": ["Calculus III", "Differential Equations", "Time Series Analysis with Financial Applications", "Statistical Programming with R & Python", "Principles of Management"], "Y3S1": ["Numerical Methods", "Theory of Interest", "Categorical Data Analysis", "Financial Management", "Sampling Techniques", "Artificial Intelligence and Machine Learning in Financial Decision Making"], "Y3S2": ["Mathematical Modelling", "Operations Research", "Design and Analysis of Experiments", "Actuarial Mathematics I", "Financial Reporting", "Seminars – Professional Development", "Industrial Training"], "Y4S1": ["Survival Analysis", "Multivariate Data Analysis", "Stochastic Processes", "Loss Models", "Elective Module (Sem 1)", "Strategic Finance", "Portfolio Management"], "Y4S2": ["Stochastic Calculus", "Econometrics", "Statistical Learning", "Actuarial Mathematics II", "Research Project", "Elective Module (Sem 2)", "Bayesian Statistics", "Financial Derivatives"]};
+const META={"Accounting": ["BM0010", 3], "Calculus I": ["MA1033", 4], "Discrete Mathematics": ["MA1083", 3], "Probability and Distributions": ["MA1074", 3], "Communication Skills": ["EN1073", 3], "Introduction to Programming": ["IT1019", 4], "Microeconomics": ["BM1030", 3], "Statistical Packages": ["MA1091", 1], "Statistical Inference": ["MA1092", 3], "English for Academic Purposes": ["EN1083", 3], "Calculus II": ["MA2124", 4], "Linear Algebra": ["MA2133", 3], "Regression Analysis": ["MA2153", 3], "Macroeconomics": ["BM1042", 3], "Financial Accounting": ["BM1043", 3], "Calculus III": ["MA2174", 4], "Differential Equations": ["MA2183", 3], "Time Series Analysis with Financial Applications": ["MA2194", 3], "Statistical Programming with R & Python": ["MA2202", 1], "Principles of Management": ["BM1012", 3], "Numerical Methods": ["MA3223", 3], "Theory of Interest": ["MA3233", 3], "Categorical Data Analysis": ["MA3253", 3], "Financial Management": ["BM2373", 3], "Sampling Techniques": ["MA3243", 3], "Artificial Intelligence and Machine Learning in Financial Decision Making": ["IT3019", 3], "Mathematical Modelling": ["MA3273", 3], "Operations Research": ["MA3293", 3], "Design and Analysis of Experiments": ["MA3303", 3], "Actuarial Mathematics I": ["MA3313", 3], "Financial Reporting": ["BM3374", 3], "Seminars – Professional Development": ["MA3331", 1], "Industrial Training": ["MA3343", 3], "Survival Analysis": ["MA4403", 3], "Multivariate Data Analysis": ["MA4353", 3], "Stochastic Processes": ["MA4363", 3], "Loss Models": ["MA4383", 3], "Elective Module (Sem 1)": ["Elective", 0], "Strategic Finance": ["BM4360", 3], "Portfolio Management": ["MA4363", 3], "Stochastic Calculus": ["MA4423", 3], "Econometrics": ["MA4433", 3], "Statistical Learning": ["MA4443", 3], "Actuarial Mathematics II": ["MA4453", 3], "Research Project": ["MA4416", 6], "Elective Module (Sem 2)": ["Elective", 0], "Bayesian Statistics": ["MA4463", 3], "Financial Derivatives": ["MA4473", 3]};
+let DB={res:[],drive:{},done:{},gpa:{},exams:[],fg:null,ts:0},UID=null,ME=null,PROF={},SYNC='local',DLH=null;
+const lkey=()=>'fmas:'+(UID||'guest'),stateOf=()=>({done:DB.done,gpa:DB.gpa,fg:DB.fg||[],ts:DB.ts||0});
+const save=()=>{DB.ts=Date.now();try{localStorage.setItem(lkey(),JSON.stringify(stateOf()))}catch(e){}pushSoon()};
+const link=(k,t)=>RM_.drv[k+t]||(DRIVE[k]||{})[t]||'';
+const okUrl=u=>/^https?:\/\//i.test(u);
+/* ---------- math helpers ---------- */
+const fact=n=>{if(n<0||n%1||n>170)return NaN;let r=1;for(let i=2;i<=n;i++)r*=i;return r};
+let ans=0;
+function mk(s,names=[],deg=false){
+ s=s.replace(/π/g,'PI').replace(/√\(/g,'sqrt(').replace(/\^/g,'**').replace(/(\d+(?:\.\d+)?|\))!/g,'fact($1)').replace(/\be\b/g,'E');
+ if(/[^0-9+\-*/().,\sA-Za-z]/.test(s))throw Error('bad');
+ const fn=['sin','cos','tan','asin','acos','atan','ln','log','sqrt','abs','exp','fact','PI','E','ANS'];
+ if((s.match(/[A-Za-z]+/g)||[]).some(i=>![...fn,...names].includes(i)))throw Error('bad');
+ const r=deg?Math.PI/180:1,M=Math,f=new Function(...names,...fn,'return('+s+')');
+ const H=[x=>+M.sin(x*r).toFixed(12),x=>+M.cos(x*r).toFixed(12),x=>M.tan(x*r),x=>M.asin(x)/r,x=>M.acos(x)/r,x=>M.atan(x)/r,M.log,M.log10,M.sqrt,M.abs,M.exp,fact,M.PI,M.E,ans];
+ return(...a)=>f(...a,...H);
+}
+const nums=s=>s.split(/[\s,;]+/).filter(Boolean).map(Number),sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>sum(a)/a.length;
+const qt=(a,p)=>{a=[...a].sort((x,y)=>x-y);const i=(a.length-1)*p,l=Math.floor(i);return a[l]+(a[Math.ceil(i)]-a[l])*(i-l)};
+const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const Phi=z=>.5*(1+erf(z/Math.SQRT2)),lf=n=>{let r=0;for(let i=2;i<=n;i++)r+=Math.log(i);return r};
+const binP=(n,p,k)=>p===0?+(k===0):p===1?+(k===n):Math.exp(lf(n)-lf(k)-lf(n-k)+k*Math.log(p)+(n-k)*Math.log(1-p));
+const F=n=>Number.isFinite(n)?String(+n.toPrecision(10)):'undefined';
+const mat=s=>s.split(';').map(r=>nums(r)).filter(r=>r.length);
+const det=m=>m.length===1?m[0][0]:m[0].reduce((a,v,j)=>a+(j%2?-1:1)*v*det(m.slice(1).map(r=>r.filter((_,c)=>c!==j))),0);
+const inv=m=>{const n=m.length,a=m.map((r,i)=>[...r,...Array.from({length:n},(_,j)=>+(i===j))]);
+ for(let i=0;i<n;i++){let p=i;for(let r=i+1;r<n;r++)if(Math.abs(a[r][i])>Math.abs(a[p][i]))p=r;if(Math.abs(a[p][i])<1e-12)return null;[a[i],a[p]]=[a[p],a[i]];const d=a[i][i];a[i]=a[i].map(v=>v/d);for(let r=0;r<n;r++)if(r!==i){const f=a[r][i];a[r]=a[r].map((v,c)=>v-f*a[i][c])}}
+ return a.map(r=>r.slice(n))};
+const mstr=m=>m.map(r=>r.map(v=>F(v)).join('  ')).join('\n');
+const npv=(r,c)=>c.reduce((a,v,i)=>a+v/(1+r)**i,0);
+/* ---------- tools ---------- */
+const T=[
+{g:'stats',n:'Descriptive Statistics',f:[['d','Data','2 4 4 5 7 9']],run:v=>{const a=nums(v.d),m=mean(a),ss=sum(a.map(x=>(x-m)**2)),c={};a.forEach(x=>c[x]=(c[x]||0)+1);const mx=Math.max(...Object.values(c));
+ return[['n',a.length],['Mean',F(m)],['Median',F(qt(a,.5))],['Mode',Object.keys(c).filter(k=>c[k]===mx).join(', ')],['Sample variance',F(ss/(a.length-1))],['Sample SD',F(Math.sqrt(ss/(a.length-1)))],['Population SD',F(Math.sqrt(ss/a.length))],['Min / Max',Math.min(...a)+' / '+Math.max(...a)],['Q1 / Q3',F(qt(a,.25))+' / '+F(qt(a,.75))]]}},
+{g:'stats',n:'Normal Distribution',f:[['m','Mean μ','0'],['s','Std dev σ','1'],['x','x','1.96']],run:v=>{const z=(+v.x-v.m)/v.s;return[['z-score',F(z)],['P(X ≤ x)',F(Phi(z))],['P(X > x)',F(1-Phi(z))]]}},
+{g:'stats',n:'Binomial Distribution',f:[['n','Trials n','10'],['p','Probability p','0.5'],['k','k','3']],run:v=>{const n=+v.n,p=+v.p,k=+v.k;let c=0;for(let i=0;i<=k;i++)c+=binP(n,p,i);return[['P(X = k)',F(binP(n,p,k))],['P(X ≤ k)',F(c)],['Mean',F(n*p)],['Variance',F(n*p*(1-p))]]}},
+{g:'stats',n:'Poisson Distribution',f:[['l','Rate λ','3'],['k','k','2']],run:v=>{const l=+v.l,k=+v.k;let c=0;for(let i=0;i<=k;i++)c+=Math.exp(-l+i*Math.log(l)-lf(i));return[['P(X = k)',F(Math.exp(-l+k*Math.log(l)-lf(k)))],['P(X ≤ k)',F(c)]]}},
+{g:'stats',n:'Correlation & Regression',f:[['x','X values','1 2 3 4 5'],['y','Y values','2 4 5 4 6']],run:v=>{const x=nums(v.x),y=nums(v.y),mx=mean(x),my=mean(y),sxy=sum(x.map((a,i)=>(a-mx)*(y[i]-my))),sxx=sum(x.map(a=>(a-mx)**2)),syy=sum(y.map(b=>(b-my)**2)),r=sxy/Math.sqrt(sxx*syy),b=sxy/sxx;
+ return[['Correlation r',F(r)],['R²',F(r*r)],['Slope',F(b)],['Intercept',F(my-b*mx)]]}},
+{g:'stats',n:'Probability (A, B)',f:[['a','P(A)','0.5'],['b','P(B)','0.4'],['i','P(A∩B)','0.2']],run:v=>{const a=+v.a,b=+v.b,i=+v.i;return[['P(A∪B)',F(a+b-i)],['P(A|B)',F(i/b)],['P(B|A)',F(i/a)],['Independent?',Math.abs(i-a*b)<1e-9?'Yes':'No']]}},
+{g:'stats',n:'Bayes Theorem',f:[['a','P(A)','0.01'],['s','P(B|A)','0.95'],['f','P(B|not A)','0.05']],run:v=>{const a=+v.a,s=+v.s,f=+v.f,pb=s*a+f*(1-a);return[['P(B)',F(pb)],['P(A|B)',F(s*a/pb)]]}},
+{g:'stats',n:'Permutations & Combinations',f:[['n','n','10'],['r','r','3']],run:v=>{const n=+v.n,r=+v.r;return[['nPr',F(fact(n)/fact(n-r))],['nCr',F(fact(n)/(fact(r)*fact(n-r)))]]}},
+{g:'finance',n:'Compound Interest',f:[['p','Principal','10000'],['r','Annual rate %','8'],['n','Compounds / year','12'],['t','Years','5']],run:v=>{const fv=v.p*(1+v.r/100/v.n)**(v.n*v.t);return[['Future value',F(fv)],['Interest earned',F(fv-v.p)],['Effective annual rate %',F(((1+v.r/100/v.n)**v.n-1)*100)]]}},
+{g:'finance',n:'Annuity (PV & FV)',f:[['c','Payment per period','1000'],['r','Rate per period %','1'],['n','Periods','12']],run:v=>{const i=v.r/100,a=(1-(1+i)**-v.n)/i;return[['Present value',F(v.c*a)],['Future value',F(v.c*((1+i)**v.n-1)/i)]]}},
+{g:'finance',n:'Loan Payment',f:[['a','Loan amount','1000000'],['r','Annual rate %','12'],['y','Years','5']],run:v=>{const i=v.r/1200,n=v.y*12,p=i?v.a*i/(1-(1+i)**-n):v.a/n;return[['Monthly payment',F(p)],['Total paid',F(p*n)],['Total interest',F(p*n-v.a)]]}},
+{g:'finance',n:'NPV & IRR',f:[['r','Discount rate %','10'],['c','Cash flows (t=0 first)','-1000 300 400 500 300']],run:v=>{const c=nums(v.c);let lo=-.99,hi=10;for(let i=0;i<200;i++){const m=(lo+hi)/2;npv(lo,c)*npv(m,c)<=0?hi=m:lo=m}const irr=(lo+hi)/2;return[['NPV',F(npv(v.r/100,c))],['IRR %',Math.abs(npv(irr,c))<1e-4?F(irr*100):'no IRR found']]}},
+{g:'finance',n:'Black–Scholes (European)',f:[['s','Spot S','100'],['k','Strike K','100'],['r','Risk-free rate %','5'],['v','Volatility %','20'],['t','Years T','1']],run:v=>{const r=v.r/100,s=v.v/100,d1=(Math.log(v.s/v.k)+(r+s*s/2)*v.t)/(s*Math.sqrt(v.t)),d2=d1-s*Math.sqrt(v.t),df=Math.exp(-r*v.t);return[['Call',F(v.s*Phi(d1)-v.k*df*Phi(d2))],['Put',F(v.k*df*Phi(-d2)-v.s*Phi(-d1))],['d1 / d2',F(d1)+' / '+F(d2)]]}},
+{g:'calculus',n:'Derivative at a point',f:[['f','f(x)','x^3 + 2*x'],['x','x₀','2']],run:v=>{const f=mk(v.f,['x']),h=1e-5,x=+v.x;return[['f(x₀)',F(f(x))],["f′(x₀) ≈",F((f(x+h)-f(x-h))/(2*h))]]}},
+{g:'calculus',n:'Definite Integral (Simpson)',f:[['f','f(x)','x^2'],['a','Lower a','0'],['b','Upper b','3']],run:v=>{const f=mk(v.f,['x']),a=+v.a,b=+v.b,n=2000,h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return[['∫ f(x) dx ≈',F(s*h/3)]]}},
+{g:'calculus',n:'Matrix: det, inverse, transpose',f:[['m','Square matrix','1 2; 3 4']],run:v=>{const m=mat(v.m);if(m.some(r=>r.length!==m.length))throw Error('Matrix must be square');const i=det(m)&&inv(m);return[['Determinant',F(det(m))],['Inverse',i?mstr(i):'Singular (no inverse)'],['Transpose',mstr(m[0].map((_,c)=>m.map(r=>r[c])))]]}}];
+T.forEach((t,i)=>{$('g-'+t.g).insertAdjacentHTML('beforeend',`<div class="card" id="t${i}"><b>${t.n}</b>${t.f.map(f=>`<label>${f[1]}</label><input data-k="${f[0]}" value="${f[2]}">`).join('')}<div class="row"><button class="btn" data-t="${i}">Calculate</button></div><div class="out"></div></div>`)});
+['stats','finance','calculus'].forEach(g=>$('g-'+g).onclick=e=>{const i=e.target.dataset.t;if(i==null)return;const c=e.target.closest('.card'),v={};c.querySelectorAll('input').forEach(n=>v[n.dataset.k]=n.value);
+ try{c.querySelector('.out').innerHTML=T[i].run(v).map(r=>`<div><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join('')}catch(err){c.querySelector('.out').innerHTML='<div><span>Invalid input – check the values</span></div>'}});
+/* ---------- calculator ---------- */
+let exp='',deg=true,hist=[];
+const KEYS=[["Deg","deg","op"],["sin(","sin(","op"],["cos(","cos(","op"],["tan(","tan(","op"],["C","clr","cl"],["ln(","ln(","op"],["log(","log(","op"],["√(","√(","op"],["^","^","op"],["⌫","del","cl"],["(","(","op"],[")",")","op"],["π","π","op"],["e","e","op"],["n!","!","op"],["7","7"],["8","8"],["9","9"],["÷","/","op"],["1/x","inv","op"],["4","4"],["5","5"],["6","6"],["×","*","op"],["%","/100","op"],["1","1"],["2","2"],["3","3"],["−","-","op"],["Ans","ANS","op"],["0","0"],[".","."],["EXP","*10^","op"],["+","+","op"],["=","eq","eq"]];
+$('keys').innerHTML=KEYS.map(k=>`<button class="k ${k[2]||''}" data-v="${k[1]}">${k[0]}</button>`).join('');
+const renderHist=()=>$('hist').innerHTML=hist.length?hist.slice(0,15).map((h,i)=>`<div data-i="${i}"><span class="mut">${esc(h.e)} =</span><br><b>${h.r}</b></div>`).join(''):'<span class="mut">No calculations yet.</span>';
+function press(v){
+ if(v==='deg'){deg=!deg;document.querySelector('[data-v=deg]').textContent=deg?'Deg':'Rad';return}
+ if(v==='clr'){exp='';$('rs').textContent='0'}
+ else if(v==='del')exp=exp.replace(/(sin\(|cos\(|tan\(|log\(|ln\(|√\(|ANS|.)$/,'');
+ else if(v==='inv')exp='1/('+exp+')';
+ else if(v==='eq'){if(!exp)return;try{const r=mk(exp,[],deg)();if(!isFinite(r))throw 0;const rr=+r.toPrecision(12);$('rs').textContent=rr;ans=rr;hist.unshift({e:exp,r:rr});renderHist();exp=String(rr)}catch(e){$('rs').textContent='Error'}}
+ else exp+=v;$('ex').textContent=exp}
+$('keys').onclick=e=>e.target.dataset.v&&press(e.target.dataset.v);
+$('hist').onclick=e=>{const d=e.target.closest('[data-i]');if(d){exp=String(hist[+d.dataset.i].r);$('ex').textContent=exp}};
+$('clh').onclick=()=>{hist=[];renderHist()};renderHist();
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();pal(1);return}
+ if(e.key==='Escape'&&$('pal').classList.contains('on')){pal(0);return}
+ if(e.target.closest('input,textarea,select')||!$('v-calc').classList.contains('on'))return;
+ if(/^[0-9+\-*/().^!]$/.test(e.key)){exp+=e.key;$('ex').textContent=exp}else if(e.key==='Enter'){e.preventDefault();press('eq')}else if(e.key==='Backspace')press('del');else if(e.key==='Escape')press('clr')});
+/* ---------- modules & dashboard ---------- */
+let Y=1,S=1;
+function renderMods(){
+ $('yt').innerHTML=[1,2,3,4].map(i=>`<button class="tab ${i===Y?'on':''}" data-y="${i}">Year ${i}</button>`).join('');
+ $('st2').innerHTML=[1,2].map(i=>`<button class="tab ${i===S?'on':''}" data-s="${i}">Semester ${i}</button>`).join('');
+ const k=`Y${Y}S${S}`;
+ $('mods').innerHTML=MODS[k].map(m=>`<div class="card mod"><h3 style="cursor:pointer;color:var(--navy)" data-o="${esc(m)}">${esc(m)} ›</h3><small>${META[m][0]} · ${META[m][1]||'–'} credits · Year ${Y} Sem ${S}</small><label style="display:flex;gap:6px;align-items:center;font-size:13px;color:var(--ink)"><input type="checkbox" style="width:auto" data-d="${esc(m)}" ${DB.done[m]?'checked':''}> Completed</label>
+ <div class="row"><button class="btn" data-k="${k}" data-t="notes">Notes</button><button class="btn o" data-k="${k}" data-t="papers">Papers</button></div>
+ <div class="res">${RES().filter(r=>r.m===m).map(r=>`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} <span class="mut">(${esc(r.y)})</span></a>`).join('')}</div></div>`).join('')}
+$('yt').onclick=e=>{if(e.target.dataset.y){Y=+e.target.dataset.y;renderMods()}};
+$('st2').onclick=e=>{if(e.target.dataset.s){S=+e.target.dataset.s;renderMods()}};
+$('mods').onclick=e=>{const d=e.target.dataset;if(d.o){MOD=d.o;go('module');return}if(d.k){const u=link(d.k,d.t);u&&okUrl(u)?window.open(u,'_blank','noopener'):toast('This link is not available yet')}};
+$('mods').onchange=e=>{if(e.target.dataset.d){DB.done[e.target.dataset.d]=e.target.checked;save()}};
+function renderHome(){renderExtra();
+ const all=Object.values(MODS).flat(),dn=all.filter(m=>DB.done[m]).length;
+ $('stats').innerHTML=[[all.length,'Modules'],[dn,'Completed'],[RES().length,'Resources'],[T.length+2,'Calculators']].map(s=>`<div class="card st"><b data-n="${s[0]}">${s[0]}</b>${s[1]}</div>`).join('');
+ cu();$('prog').innerHTML=[1,2,3,4].map(y=>{const ms=[...MODS['Y'+y+'S1'],...MODS['Y'+y+'S2']],p=Math.round(ms.filter(m=>DB.done[m]).length/ms.length*100);return`<div>Year ${y} <span class="mut">${p}%</span><div class="bar"><i style="width:${p}%"></i></div></div>`}).join('');
+ $('quick').innerHTML=VIEWS.slice(2).map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('')}
+/* ---------- admin: owner only. Rows live in the shared db (only the owner can write), files in asset storage ---------- */
+let DBH=null,AS=null;
+const okU=u=>typeof u==='string'&&/^(https:\/\/|\/_blob\/[0-9a-f]{32}$)/.test(u);
+function renderAdmin(){
+ if(!$('am').options.length){
+  $('am').innerHTML=Object.entries(MODS).map(([k,a])=>`<optgroup label="Year ${k[1]} · Sem ${k[3]}">${a.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('')}</optgroup>`).join('');
+  $('em').innerHTML=Object.values(MODS).flat().map(m=>`<option>${esc(m)}</option>`).join('');
+  $('dl').innerHTML=Object.keys(MODS).map(k=>`<label>Year ${k[1]} · Sem ${k[3]}</label><input data-dk="${k}notes" placeholder="Notes folder URL (optional)"><input data-dk="${k}papers" style="margin-top:4px" placeholder="Past papers folder URL (optional)">`).join('')}
+ document.querySelectorAll('#dl input').forEach(i=>{if(document.activeElement!==i)i.value=RM_.drv[i.dataset.dk]||''});adminLists()}
+function adminLists(){
+ const row=(t,id,a)=>`<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><span>${t}</span><button class="btn o" ${a}="${esc(id)}" style="padding:3px 10px">Delete</button></div>`;
+ $('rl').innerHTML=RM_.res.length?RM_.res.map(r=>row(`${esc(r.m)} – ${esc(r.t)} <span class="mut">(${esc(r.y)})</span>`,r.rid,'data-x')).join(''):'<span class="mut">Nothing uploaded yet.</span>';
+ $('el').innerHTML=RM_.exm.map(e=>row(`${esc(e.m)} – ${esc(e.d)}`,e.rid,'data-xe')).join('')}
+$('aadd').onclick=async()=>{
+ if(!DBH){toast('Database unavailable – open the published page while signed in');return}
+ const t=$('ati').value.trim(),f=$('af').files[0];let u=$('au').value.trim(),fid=null;
+ if(!t){toast('Enter a title');return}
+ try{
+  if(f){if(!AS){toast('File upload is not available');return}toast('Uploading…');const r=await AS.upload(f);fid=r.id;u='/_blob/'+r.id}
+  else if(!okU(u)){toast('Choose a file or paste an https:// link');return}
+  await DBH.collection('resources').doc('r'+Date.now().toString(36)).set({m:$('am').value,y:$('at').value,t,u,f:fid,ts:Date.now()});
+  $('ati').value=$('au').value=$('af').value='';toast('Added for all visitors')
+ }catch(e){toast('Could not save – owner access required')}};
+$('rl').onclick=async e=>{const id=e.target.dataset.x;if(!id||!DBH)return;const r=RM_.res.find(x=>x.rid===id);try{await DBH.collection('resources').doc(id).delete();if(r&&r.f&&AS)AS.delete(r.f).catch(()=>{})}catch(er){toast('Could not delete')}};
+$('dl').onchange=async e=>{if(!DBH)return;const v=e.target.value.trim(),k=e.target.dataset.dk;if(v&&!okU(v)){toast('Link must start with https://');return}try{const d=DBH.collection('drive').doc(k);v?await d.set({u:v}):await d.delete();toast('Saved')}catch(er){toast('Could not save')}};
+$('eadd').onclick=async()=>{const d=$('ed').value;if(!d){toast('Pick a date');return}if(!DBH){toast('Database unavailable');return}try{await DBH.collection('exams').doc('e'+Date.now().toString(36)).set({m:$('em').value,d});toast('Added')}catch(er){toast('Could not save')}};
+$('el').onclick=async e=>{const id=e.target.dataset.xe;if(id&&DBH)try{await DBH.collection('exams').doc(id).delete()}catch(er){toast('Could not delete')}};
+/* ---------- router, search, theme ---------- */
+const VIEWS=[['home','Home'],['degree','Degree'],['modules','Modules'],['calc','Calculator'],['graph','Graph'],['stats','Statistics'],['finance','Finance'],['calculus','Calculus & LA'],['ai','AI Tools'],['gpa','GPA'],['profile','Profile']];
+function buildNav(){$('nav').innerHTML='<span id="ind"></span>'+VIEWS.map(v=>`<a href="#${v[0]}" data-n="${v[0]}">${v[1]}</a>`).join('')}
+buildNav();
+let ANCH=null;
+function show0(n,a){if(!VIEWS.some(v=>v[0]===n)&&!(n==='module'&&MOD))n='home';
+ document.querySelectorAll('.v').forEach(x=>x.classList.toggle('on',x.id==='v-'+n));
+ document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.n===(n==='module'?'modules':n)));document.querySelectorAll('#bn a').forEach(x=>x.classList.toggle('on',x.dataset.n===(n==='module'?'modules':n)));$('more').classList.remove('on');
+ moveInd();pgT(n);if(n==='home')renderHome();if(n==='modules')renderMods();if(n==='admin')renderAdmin();if(n==='gpa')renderGpa();if(n==='profile')renderProfile();if(n==='graph')renderGraph();if(n==='module')renderModule();
+ window.scrollTo(0,0);rv($('v-'+n));if(window.ScrollTrigger)ScrollTrigger.refresh();if(a){const el=$(a);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}}
+const go=(n,a)=>{ANCH=a;if(location.hash==='#'+n){show(n,a);ANCH=null}else location.hash=n};
+addEventListener('hashchange',()=>{show(location.hash.slice(1),ANCH);ANCH=null});
+const items=[...VIEWS.map(v=>({t:v[1],s:'Page',go:()=>go(v[0])})),...T.map((t,i)=>({t:t.n,s:t.g,go:()=>go(t.g,'t'+i)})),...Object.entries(MODS).flatMap(([k,a])=>a.map(m=>({t:m+' ('+META[m][0]+')',s:`Year ${k[1]} · Sem ${k[3]}`,go:()=>{MOD=m;go('module')}})))];
+let sel=[];
+function pal(o){$('pal').classList.toggle('on',!!o);if(o){$('pi').value='';fill();$('pi').focus()}}
+function fill(){const q=$('pi').value.toLowerCase();sel=items.filter(i=>(i.t+' '+i.s).toLowerCase().includes(q)).slice(0,30);$('pl').innerHTML=sel.map((i,x)=>`<div data-x="${x}" class="${x?'':'s'}"><span>${esc(i.t)}</span><span class="mut">${esc(i.s)}</span></div>`).join('')||'<span class="mut">No results</span>'}
+$('pi').oninput=fill;$('sb').onclick=()=>pal(1);
+$('pi').onkeydown=e=>{if(e.key==='Enter'&&sel[0]){pal(0);sel[0].go()}};
+$('pl').onclick=e=>{const d=e.target.closest('[data-x]');if(d){pal(0);sel[+d.dataset.x].go()}};
+$('pal').onclick=e=>{if(e.target.id==='pal')pal(0)};
+$('th').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+let MOD=null,GK='Y1S1';
+/* ---------- graphing calculator (Desmos-style) ---------- */
+const GF1={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,sqrt:Math.sqrt,cbrt:Math.cbrt,abs:Math.abs,ln:Math.log,log:Math.log10,exp:Math.exp,floor:Math.floor,ceil:Math.ceil,round:Math.round,sign:Math.sign};
+function gParse(src){
+ const s=src.replace(/^\s*(y|f\s*\(\s*x\s*\))\s*=/i,'').replace(/π/g,'pi').replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/'),tk=[],re=/\s*(?:(\d+\.?\d*|\.\d+)|([A-Za-z_]+)|(\S))/y;
+ let m;re.lastIndex=0;while(re.lastIndex<s.length&&(m=re.exec(s)))tk.push(m[1]!=null?{t:'n',v:m[1]}:m[2]!=null?{t:'i',v:m[2]}:{t:'o',v:m[3]});
+ if(!tk.length)return null;
+ let p=0;const peek=()=>tk[p],eat=()=>tk[p++],isOp=c=>peek()&&peek().t==='o'&&peek().v===c;
+ function expr(){let a=term();while(isOp('+')||isOp('-')){const o=eat().v,b=term(),l=a;a=o==='+'?x=>l(x)+b(x):x=>l(x)-b(x)}return a}
+ function term(){let a=unary();for(;;){const t=peek();if(!t)break;
+  if(t.t==='o'&&(t.v==='*'||t.v==='/')){eat();const b=unary(),l=a;a=t.v==='*'?x=>l(x)*b(x):x=>l(x)/b(x)}
+  else if(t.t==='n'||t.t==='i'||(t.t==='o'&&t.v==='(')){const b=unary(),l=a;a=x=>l(x)*b(x)}
+  else break}return a}
+ function unary(){if(isOp('-')){eat();const a=unary();return x=>-a(x)}if(isOp('+')){eat();return unary()}return power()}
+ function power(){const a=atom();if(isOp('^')){eat();const b=unary();return x=>Math.pow(a(x),b(x))}return a}
+ function close(){if(!isOp(')'))throw Error('Missing )');eat()}
+ function atom(){const t=eat();if(!t)throw Error('The expression is incomplete');
+  if(t.t==='n'){const v=parseFloat(t.v);return()=>v}
+  if(t.t==='i'){const n=t.v.toLowerCase();
+   if(GF1[n]){if(!isOp('('))throw Error(n+' needs brackets, e.g. '+n+'(x)');eat();const a=expr();close();const f=GF1[n];return x=>f(a(x))}
+   if(n==='x')return x=>x;if(n==='pi')return()=>Math.PI;if(n==='e')return()=>Math.E;
+   throw Error('Unknown name "'+t.v+'". Use x as the variable.')}
+  if(t.v==='('){const a=expr();close();return a}
+  if(t.v==='|'){const a=expr();if(!isOp('|'))throw Error('Missing |');eat();return x=>Math.abs(a(x))}
+  throw Error('Unexpected "'+t.v+'"')}
+ const f=expr();if(p<tk.length)throw Error('Unexpected "'+tk[p].v+'"');return f}
+const GCOL=['#2563EB','#DC2626','#16A34A','#9333EA','#EA580C','#0891B2','#CA8A04','#DB2777'];
+const GQ=['x^2','x^3','sin(x)','cos(x)','tan(x)','1/x','e^x','ln(x)','sqrt(x)','abs(x)','x*sin(x)','sin(x)/x'];
+const GV={cx:0,cy:0,k:40,W:0,H:0};
+let GF=(Array.isArray(DB.fg)&&DB.fg.length?DB.fg:['x^2','sin(x)']).slice(0,8).map((s,i)=>({s:String(s),c:GCOL[i%8],on:true,f:null,err:''})),GH=null,GINIT=0,GREQ=0,GTM=0;
+function gReload(){GF=(Array.isArray(DB.fg)&&DB.fg.length?DB.fg:['x^2','sin(x)']).slice(0,8).map((s,i)=>({s:String(s),c:GCOL[i%8],on:true,f:null,err:''}));GF.forEach(gSet);if(GINIT){gRows();gReq();gSoon()}}
+const gNext=()=>GCOL.find(c=>!GF.some(g=>g.c===c))||GCOL[GF.length%8];
+const gSave=()=>{DB.fg=GF.map(g=>g.s);save()};
+function gSet(g){try{g.f=gParse(g.s);g.err=''}catch(e){g.f=null;g.err=e.message}}
+const gnum=v=>{if(!Number.isFinite(v))return'undefined';if(Math.abs(v)<1e-9)return'0';return String(+v.toPrecision(5))};
+function gRows(){$('gp-list').innerHTML=GF.length?GF.map((g,i)=>`<div class="gr2"><button class="gdot ${g.on?'':'off'}" data-i="${i}" style="--c:${g.c}" title="Show / hide" aria-label="Show or hide function ${i+1}"></button><input data-i="${i}" value="${esc(g.s)}" placeholder="e.g. x^2" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Function ${i+1}"><button class="ib gx" data-x="${i}" aria-label="Remove function">&times;</button></div><div class="gerr" data-e="${i}">${esc(g.err)}</div>`).join(''):'<p class="mut" style="margin:8px 0 0">No functions yet. Add one below.</p>'}
+function gDraw(){
+ const cv=$('gp-cv');if(!cv||!cv.clientWidth)return;
+ const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;GV.W=W;GV.H=H;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim()||'#000',mut=cs.getPropertyValue('--mut').trim()||'#666',bg=cs.getPropertyValue('--card').trim()||'#fff';
+ c.fillStyle=bg;c.fillRect(0,0,W,H);
+ const k=GV.k,sx=X=>W/2+(X-GV.cx)*k,sy=Y=>H/2-(Y-GV.cy)*k,x0=GV.cx-W/2/k,x1=GV.cx+W/2/k,y0=GV.cy-H/2/k,y1=GV.cy+H/2/k;
+ const raw=Math.min(90,W/5)/k,mag=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,5,10].map(v=>v*mag).find(v=>v>=raw),sub=(Math.round(st/mag)===2)?4:5,ms=st/sub;
+ const lines=(step,alpha)=>{c.globalAlpha=alpha;c.strokeStyle=ink;c.lineWidth=1;c.beginPath();
+  for(let X=Math.ceil(x0/step)*step,n=0;X<=x1&&n<400;X+=step,n++){const px=Math.round(sx(X))+.5;c.moveTo(px,0);c.lineTo(px,H)}
+  for(let Y=Math.ceil(y0/step)*step,n=0;Y<=y1&&n<400;Y+=step,n++){const py=Math.round(sy(Y))+.5;c.moveTo(0,py);c.lineTo(W,py)}c.stroke()};
+ if(ms*k>7)lines(ms,.06);lines(st,.15);
+ const ax=Math.min(Math.max(sx(0),0),W),ay=Math.min(Math.max(sy(0),0),H);
+ c.globalAlpha=.75;c.strokeStyle=ink;c.lineWidth=1.5;c.beginPath();c.moveTo(0,ay);c.lineTo(W,ay);c.moveTo(ax,0);c.lineTo(ax,H);c.stroke();c.globalAlpha=1;
+ c.fillStyle=mut;c.font='12px Inter,system-ui,sans-serif';
+ const fmt=v=>{v=+v.toFixed(10);return Math.abs(v)>=1e6||(v!==0&&Math.abs(v)<1e-4)?v.toExponential(0):String(v)};
+ c.textAlign='center';c.textBaseline='top';const ly=ay>H-22?ay-18:ay+5;
+ for(let X=Math.ceil(x0/st)*st,n=0;X<=x1&&n<400;X+=st,n++){if(Math.abs(X)<st/1e6)continue;const px=sx(X);if(px>14&&px<W-14)c.fillText(fmt(X),px,ly)}
+ const right=ax>46;c.textAlign=right?'right':'left';c.textBaseline='middle';const lx=right?ax-6:ax+6;
+ for(let Y=Math.ceil(y0/st)*st,n=0;Y<=y1&&n<400;Y+=st,n++){if(Math.abs(Y)<st/1e6)continue;const py=sy(Y);if(py>10&&py<H-10)c.fillText(fmt(Y),lx,py)}
+ if(ax>0&&ax<W&&ay>0&&ay<H){c.textAlign=right?'right':'left';c.textBaseline='top';c.fillText('0',right?ax-6:ax+6,ay+5)}
+ c.save();c.beginPath();c.rect(0,0,W,H);c.clip();c.lineWidth=2.5;c.lineJoin='round';c.lineCap='round';
+ for(const g of GF){if(!g.on||!g.f)continue;c.strokeStyle=g.c;c.beginPath();let pv=null,pY=0,open=false;
+  for(let px=0;px<=W;px++){let Y;try{Y=g.f(x0+px/k)}catch(e){Y=NaN}const py=sy(Y);
+   if(!Number.isFinite(Y)||Math.abs(py)>1e5){open=false;pv=null;continue}
+   if(pv!==null){const d=Math.abs(py-pv);if(d>H*8||(d>H*1.2&&Math.sign(Y)!==Math.sign(pY))){open=false}}
+   if(open)c.lineTo(px,py);else{c.moveTo(px,py);open=true}pv=py;pY=Y}
+  c.stroke()}
+ c.restore();
+ if(GH){let best=null;for(const g of GF){if(!g.on||!g.f)continue;let Y;try{Y=g.f(x0+GH.x/k)}catch(e){continue}if(!Number.isFinite(Y))continue;const py=sy(Y),d=Math.abs(py-GH.y);if(d<40&&(!best||d<best.d))best={d,py,Y,g}}
+  if(best){const X=x0+GH.x/k;c.fillStyle=best.g.c;c.strokeStyle=bg;c.lineWidth=2;c.beginPath();c.arc(GH.x,best.py,5.5,0,7);c.fill();c.stroke();
+   const t='('+gnum(X)+', '+gnum(best.Y)+')';c.font='600 12px Inter,system-ui,sans-serif';const w=c.measureText(t).width+16;let bx=GH.x+12,by=best.py-30;if(bx+w>W-4)bx=GH.x-12-w;if(by<4)by=best.py+12;
+   c.fillStyle=bg;c.strokeStyle=best.g.c;c.lineWidth=1.5;c.beginPath();c.roundRect?c.roundRect(bx,by,w,22,8):c.rect(bx,by,w,22);c.fill();c.stroke();c.fillStyle=ink;c.textAlign='left';c.textBaseline='middle';c.fillText(t,bx+8,by+11)}}
+}
+const gReq=()=>{if(GREQ)return;GREQ=requestAnimationFrame(()=>{GREQ=0;gDraw()})};
+function gSoon(){clearTimeout(GTM);GTM=setTimeout(gInfo,140)}
+function gPts(f){
+ const W=GV.W,H=GV.H,k=GV.k,x0=GV.cx-W/2/k,x1=GV.cx+W/2/k,yr=H/k,ya=GV.cy-yr/2,yb=GV.cy+yr/2,n=900,h=(x1-x0)/n,xs=[],ys=[],out=[];
+ const ev=x=>{try{return f(x)}catch(e){return NaN}},ok=y=>Number.isFinite(y)&&Math.abs(y)<1e9;
+ for(let i=0;i<=n;i++){const x=x0+i*h;xs.push(x);ys.push(ev(x))}
+ const yi=ev(0);if(x0<=0&&x1>=0&&ok(yi))out.push(['y-intercept',0,yi]);
+ const roots=[];
+ for(let i=0;i<n&&roots.length<6;i++){const a=ys[i],b=ys[i+1];if(!ok(a)||!ok(b))continue;
+  if(a===0)roots.push(xs[i]);
+  else if(a*b<0){let l=xs[i],r=xs[i+1],fl=a;for(let j=0;j<60;j++){const m=(l+r)/2,fm=ev(m);if(fl*fm<=0)r=m;else{l=m;fl=fm}}const m=(l+r)/2;if(Math.abs(ev(m))<Math.max(1e-6,yr*1e-4))roots.push(m)}}
+ roots.filter((r,i)=>i===0||Math.abs(r-roots[i-1])>h*2).forEach(r=>out.push(['Root',r,0]));
+ let ex=0;
+ for(let i=1;i<n&&ex<6;i++){const a=ys[i-1],b=ys[i],c=ys[i+1];if(!ok(a)||!ok(b)||!ok(c)||!((b-a)*(c-b)<0))continue;
+  const mx=b>a;let l=xs[i-1],r=xs[i+1];for(let j=0;j<70;j++){const m1=l+(r-l)/3,m2=r-(r-l)/3,f1=ev(m1),f2=ev(m2);if(mx?f1<f2:f1>f2)l=m1;else r=m2}
+  const m=(l+r)/2,fm=ev(m);if(!ok(fm)||fm<ya-yr||fm>yb+yr)continue;
+  const d=h*.01,fa=ev(m-d),fb=ev(m+d);if(!ok(fa)||!ok(fb)||(mx?(fa>fm+1e-9||fb>fm+1e-9):(fa<fm-1e-9||fb<fm-1e-9)))continue;
+  out.push([mx?'Maximum':'Minimum',m,fm]);ex++}
+ return out}
+function gInfo(){
+ const el=$('gp-out');if(!el||!GV.W)return;
+ const html=GF.filter(g=>g.on&&g.f).map(g=>{const pts=gPts(g.f).slice(0,10);if(!pts.length)return'';
+  return`<div><span><i class="gd" style="background:${g.c}"></i>${esc(g.s)}</span><b>${pts.map(p=>esc(p[0]+'  ('+gnum(p[1])+', '+gnum(p[2])+')')).join('\n')}</b></div>`}).join('');
+ el.innerHTML=html||'<span class="mut">Key points (roots, maximum and minimum, y-intercept) in the visible area appear here.</span>'}
+function gZoom(px,py,f){const W=GV.W,H=GV.H,wx=(px-W/2)/GV.k+GV.cx,wy=GV.cy-(py-H/2)/GV.k;GV.k=Math.min(Math.max(GV.k*f,1e-3),1e7);GV.cx=wx-(px-W/2)/GV.k;GV.cy=wy+(py-H/2)/GV.k}
+function gReset(){const W=$('gp-cv').clientWidth||800;GV.cx=0;GV.cy=0;GV.k=W/20;gReq();gSoon()}
+function renderGraph(){
+ if(!GINIT){GINIT=1;GF.forEach(gSet);gRows();
+  $('gp-q').innerHTML=GQ.map(q=>`<a data-q="${esc(q)}">${esc(q)}</a>`).join('');
+  $('gp-list').oninput=e=>{const i=e.target.dataset.i;if(i==null)return;const g=GF[+i];g.s=e.target.value;gSet(g);const er=document.querySelector(`[data-e="${i}"]`);if(er)er.textContent=g.err;gSave();gReq();gSoon()};
+  $('gp-list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+   if(b.dataset.x!=null){GF.splice(+b.dataset.x,1);gSave();gRows();gReq();gSoon()}
+   else if(b.dataset.i!=null){const g=GF[+b.dataset.i];g.on=!g.on;b.classList.toggle('off',!g.on);gReq();gSoon()}};
+  const add=(s='')=>{if(GF.length>=8){toast('Up to 8 functions');return}const g={s,c:gNext(),on:true,f:null,err:''};gSet(g);GF.push(g);gSave();gRows();gReq();gSoon();if(!s){const ins=$('gp-list').querySelectorAll('input');ins[ins.length-1].focus()}};
+  $('gp-add').onclick=()=>add();
+  $('gp-q').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const last=GF[GF.length-1];if(last&&!last.s.trim()){last.s=q;gSet(last);gSave();gRows()}else add(q);gReq();gSoon()};
+  $('gp-rs').onclick=gReset;
+  $('gp-zi').onclick=()=>{gZoom(GV.W/2,GV.H/2,1.4);gReq();gSoon()};
+  $('gp-zo').onclick=()=>{gZoom(GV.W/2,GV.H/2,1/1.4);gReq();gSoon()};
+  const cv=$('gp-cv'),ptr=new Map(),pos=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,pos(e));cv.classList.add('drag')});
+  cv.addEventListener('pointermove',e=>{const p=pos(e);
+   if(ptr.has(e.pointerId)){const q=ptr.get(e.pointerId);
+    if(ptr.size===1){GV.cx-=(p.x-q.x)/GV.k;GV.cy+=(p.y-q.y)/GV.k}
+    else if(ptr.size===2){const o=[...ptr.entries()].find(([id])=>id!==e.pointerId)[1],d0=Math.hypot(q.x-o.x,q.y-o.y),d1=Math.hypot(p.x-o.x,p.y-o.y);if(d0>0)gZoom((p.x+o.x)/2,(p.y+o.y)/2,d1/d0)}
+    ptr.set(e.pointerId,p);GH=null;gReq();gSoon()}
+   else if(e.pointerType==='mouse'){GH=p;gReq()}
+   const X=GV.cx+(p.x-GV.W/2)/GV.k,Y=GV.cy-(p.y-GV.H/2)/GV.k;$('gp-co').textContent='x = '+gnum(X)+',  y = '+gnum(Y)});
+  const up=e=>{ptr.delete(e.pointerId);if(!ptr.size)cv.classList.remove('drag')};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{GH=null;gReq()});
+  cv.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);gZoom(p.x,p.y,Math.exp(-e.deltaY*.0016));gReq();gSoon()},{passive:false});
+  if(window.ResizeObserver)new ResizeObserver(()=>{gReq();gSoon()}).observe(cv);
+  new MutationObserver(gReq).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+  matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',gReq)}
+ requestAnimationFrame(()=>{if(!GV.W||GV.k===40){gReset()}gDraw();gInfo()})}
+/* ---------- GPA ---------- */
+const GR={'A+':4,'A':4,'A-':3.7,'B+':3.3,'B':3,'B-':2.7,'C+':2.3,'C':2,'C-':1.7,'D+':1.3,'D':1,'E':0},f2=x=>isFinite(x)?x.toFixed(2):'—';
+const grow=(n='',c=3,g='A')=>`<div class="g2" style="grid-template-columns:2fr .8fr 1fr auto;margin:0 0 6px;align-items:center"><input data-n value="${esc(n)}" placeholder="Module"><input data-c value="${c}" inputmode="decimal" title="Credits"><select data-g>${Object.keys(GR).map(x=>`<option ${x===g?'selected':''}>${x}</option>`).join('')}</select><button class="ib" data-rm>Remove</button></div>`;
+const gres=v=>`<div><span>Semester GPA</span><b>${f2(v.pts/v.cr)}</b></div><div><span>Credits</span><b>${v.cr}</b></div>`;
+function loadSem(){const v=DB.gpa[GK];$('gr').innerHTML=(v?v.rows:MODS[GK].map(m=>({n:m,c:META[m][1]||3,g:'A'}))).map(r=>grow(r.n,r.c,r.g)).join('');$('go').innerHTML=v?gres(v):''}
+function cum(){const ks=Object.keys(DB.gpa).sort(),cr=sum(ks.map(k=>DB.gpa[k].cr)),pts=sum(ks.map(k=>DB.gpa[k].pts));
+ $('gc').innerHTML=ks.length?ks.map(k=>`<div><span>Year ${k[1]} · Sem ${k[3]}</span><b>${f2(DB.gpa[k].pts/DB.gpa[k].cr)}</b></div>`).join('')+`<div><span><b>Cumulative GPA</b></span><b>${f2(pts/cr)}</b></div><div><span>Total credits</span><b>${cr}</b></div>`:'<span class="mut">Save a semester to see your CGPA.</span>'}
+function renderGpa(){const s=$('gs');if(!s.options.length)s.innerHTML=Object.keys(MODS).map(k=>`<option value="${k}">Year ${k[1]} · Sem ${k[3]}</option>`).join('');s.value=GK;loadSem();cum();if(PROF.goal&&!$('tg').dataset.u){$('tg').value=PROF.goal;$('tg').dataset.u=1}}
+$('gs').onchange=e=>{GK=e.target.value;loadSem()};
+$('gadd').onclick=()=>$('gr').insertAdjacentHTML('beforeend',grow());
+$('gr').onclick=e=>{if(e.target.dataset.rm!=null)e.target.parentElement.remove()};
+$('gcalc').onclick=()=>{const rows=[...$('gr').children].map(d=>({n:d.querySelector('[data-n]').value.trim(),c:+d.querySelector('[data-c]').value,g:d.querySelector('[data-g]').value})).filter(r=>r.c>0),cr=sum(rows.map(r=>r.c)),pts=sum(rows.map(r=>r.c*GR[r.g]));
+ if(!cr){toast('Add credits first');return}DB.gpa[GK]={rows,cr,pts};save();$('go').innerHTML=gres(DB.gpa[GK]);cum()};
+$('tgo').onclick=()=>{const ks=Object.keys(DB.gpa),cr=sum(ks.map(k=>DB.gpa[k].cr)),pts=sum(ks.map(k=>DB.gpa[k].pts)),t=+$('tg').value,rem=+$('tr').value;if(!(rem>0)){toast('Enter remaining credits');return}
+ const need=(t*(cr+rem)-pts)/rem;$('to').innerHTML=`<div><span>Current CGPA</span><b>${cr?f2(pts/cr):'—'}</b></div><div><span>Required average GPA</span><b>${f2(need)}</b></div><div><span>Status</span><b>${need>4?'Not reachable (max 4.0)':need<=0?'Already secured':'Reachable'}</b></div>`};
+/* ---------- module page ---------- */
+const TYPES=['Lecture Notes','Tutorial','Past Paper','Model Paper','Reference'];
+const gid=u=>(u.match(/\/d\/([\w-]+)/)||[])[1],pvu=u=>gid(u)?'https://drive.google.com/file/d/'+gid(u)+'/preview':u,dlu=u=>gid(u)?'https://drive.google.com/uc?export=download&id='+gid(u):u;
+function renderModule(){
+ const m=MOD,k=Object.keys(MODS).find(k=>MODS[k].includes(m)),rs=RES().filter(r=>r.m===m),oth=rs.filter(r=>!TYPES.includes(r.y));
+ const sec=(t,a)=>`<div class="card" style="margin-top:12px"><b>${t}</b>${a.length?a.map(r=>`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(r.t)}</span><span style="display:flex;gap:6px"><a class="btn o" target="_blank" rel="noopener" href="${esc(pvu(r.u))}">Preview</a><a class="btn" target="_blank" rel="noopener" href="${esc(dlu(r.u))}">Download</a></span></div>`).join(''):'<p class="mut" style="margin:6px 0 0">Nothing added yet.</p>'}</div>`;
+ $('md').innerHTML=`<a href="#modules" class="mut" style="text-decoration:none">‹ Modules</a><h2 style="margin-top:6px">${esc(m)}</h2><p class="sub">${META[m][0]} · ${META[m][1]||'–'} credits · Year ${k[1]} · Semester ${k[3]}</p><div class="card"><b>Module description</b><p class="mut" style="margin:6px 0 0">Add the official description here.</p><div class="row"><button class="btn" data-k="${k}" data-t="notes">Drive: Notes folder</button><button class="btn o" data-k="${k}" data-t="papers">Drive: Papers folder</button></div></div>`+TYPES.map(t=>sec(t,rs.filter(r=>r.y===t))).join('')+(oth.length?sec('Other resources',oth):'')}
+$('md').onclick=e=>{const d=e.target.dataset;if(d.k){const u=link(d.k,d.t);u&&okUrl(u)?window.open(u,'_blank','noopener'):toast('Drive link not added yet')}};
+/* ---------- home extras & exams ---------- */
+function renderExtra(){
+ $('rec').innerHTML=RES().length?RES().slice(-5).reverse().map(r=>`<a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} <span class="mut">· ${esc(r.m)}</span></a>`).join(''):'<span class="mut">No resources yet.</span>';
+ const t=new Date().toISOString().slice(0,10),ex=EXL().filter(e=>e.d>=t).sort((a,b)=>a.d<b.d?-1:1).slice(0,5);
+ $('exm').innerHTML=ex.length?ex.map(e=>`<div><span>${esc(e.m)}</span><b>${esc(e.d)}</b></div>`).join(''):'<span class="mut">No upcoming exams added.</span>'}
+let OWNER=false;const isAdmin=()=>OWNER;
+function authUi(){$('bn').dataset.on=1;buildMore()}
+const BN=[['home','','Home'],['modules','','Modules'],['calc','','Calc'],['gpa','','GPA']];
+$('bn').innerHTML=BN.map(b=>`<a href="#${b[0]}" data-n="${b[0]}"><span>${b[2]}</span></a>`).join('')+'<button id="mb"><span>More</span></button>';
+function buildMore(){ $('more').innerHTML='<div class="sheet"><b>More</b><div class="mg">'+VIEWS.filter(v=>!BN.some(b=>b[0]===v[0])&&(v[0]!=='admin'||isAdmin())).map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('')+`<button data-act="search">Search</button></div></div>`}
+$('bn').onclick=e=>{if(e.target.closest('#mb'))$('more').classList.toggle('on')};
+$('more').onclick=e=>{const a=e.target.closest('[data-act]');if(e.target.id==='more'||e.target.closest('a'))$('more').classList.remove('on');if(a&&a.dataset.act==='search'){$('more').classList.remove('on');pal(1)}};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,HIO='IntersectionObserver' in window;
+if(document.startViewTransition&&!RM)document.documentElement.classList.add('vt');
+let TR=false,MQ=0;
+function show(n,a){if(!TR||!document.startViewTransition||RM)show0(n,a);else document.startViewTransition(()=>show0(n,a))}
+function pgT(n){const t=n==='module'?MOD:(VIEWS.find(v=>v[0]===n)||[0,'Home'])[1],e=$('pg');e.textContent=t;e.classList.remove('sw');void e.offsetWidth;e.classList.add('sw');document.title=(n==='home'?'':t+' · ')+'FMAS WEB'}
+function moveInd(){const a=document.querySelector('#nav a.on'),i=$('ind'),n=$('nav');if(!a||!i)return;i.style.width=a.offsetWidth+'px';i.style.transform='translateX('+a.offsetLeft+'px)';i.style.opacity=1;if(n.scrollWidth>n.clientWidth)n.scrollTo({left:a.offsetLeft-(n.clientWidth-a.offsetWidth)/2,behavior:RM?'auto':'smooth'})}
+addEventListener('resize',moveInd);addEventListener('load',moveInd);if(document.fonts)document.fonts.ready.then(moveInd);
+/* scroll reveal (IntersectionObserver): staggered by arrival order, plays once */
+const RVS=[['h2','u'],['.sub','u'],['.tabs','u'],['.hero','u'],['#stats>.card','s'],['.bento>.card','x'],['.g>.card','u'],['a.ai','s'],['.calc>.card','x'],['.v>.card','u'],['#md>.card','u'],['.ftw','u']];
+const rio=HIO&&new IntersectionObserver(es=>{let i=0;es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top||a.boundingClientRect.left-b.boundingClientRect.left).forEach(e=>{const t=e.target,d=Math.min(i++,10)*80;t.style.transitionDelay=d+'ms';t.classList.add('in');rio.unobserve(t);setTimeout(()=>{t.classList.remove('rv','in','rv-u','rv-l','rv-r','rv-s','rv-c');t.style.transitionDelay=''},1200+d)})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+const bio=HIO&&new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;bio.unobserve(e.target);const el=e.target;el.style.transition='transform 1.2s cubic-bezier(.2,.7,.2,1)';requestAnimationFrame(()=>requestAnimationFrame(()=>el.style.transform='scaleX(1)'));setTimeout(()=>{el.style.transition='';el.style.transform=''},1400)}),{threshold:.3});
+const cio=HIO&&new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,o={v:0};if(window.gsap)gsap.to(o,{v:+el.dataset.n,duration:1.4,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v)});else el.textContent=el.dataset.n}),{threshold:.4});
+function rv(root){if(!root||RM||!rio)return;
+ RVS.forEach(([sel,v])=>root.querySelectorAll(sel).forEach((el,i)=>{if(el.dataset.rv||el.closest('#pal,.sheet'))return;el.dataset.rv=1;el.classList.add('rv','rv-'+(v==='x'?(i%2?'r':'l'):v));rio.observe(el)}));
+ root.querySelectorAll('.bar i').forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;el.style.transform='scaleX(0)';bio.observe(el)})}
+function cu(){document.querySelectorAll('#stats [data-n]').forEach(el=>{if(RM||!cio)return;el.textContent=0;cio.observe(el)})}
+if(HIO&&!RM)new MutationObserver(()=>{if(MQ)return;MQ=requestAnimationFrame(()=>{MQ=0;rv(document.querySelector('.v.on'))})}).observe(document.querySelector('main'),{childList:true,subtree:true});
+/* GSAP + ScrollTrigger: hero parallax, scroll progress, navbar state */
+function gs(){if(RM||!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);
+ gsap.fromTo('#sp',{scaleX:0},{scaleX:1,ease:'none',scrollTrigger:{start:0,end:'max',scrub:.3}});
+ ScrollTrigger.create({start:30,end:'max',toggleClass:{targets:'header',className:'sc'}});
+ const tr={trigger:'.hero',start:'top bottom',end:'bottom top',scrub:.6,invalidateOnRefresh:true};
+ document.querySelectorAll('.hero .fo').forEach(el=>gsap.fromTo(el,{y:0},{y:()=>+el.dataset.d,ease:'none',scrollTrigger:tr}));
+ gsap.fromTo('.hero .hg',{yPercent:-6},{yPercent:8,ease:'none',scrollTrigger:tr})}
+const HE=document.querySelector('.hero');if(HE&&HIO)new IntersectionObserver(e=>HE.classList.toggle('pz',!e[0].isIntersecting)).observe(HE);
+rv(document.querySelector('footer'));
+const rmv=()=>{const e=$('v-admin');if(e)e.remove()};
+function refreshAll(){const v=document.querySelector('.v.on');if(!v)return;const n=v.id.slice(2);if(n==='home')renderHome();else if(n==='modules')renderMods();else if(n==='module')renderModule();else if(n==='admin')adminLists()}
+function watch(col,fn){try{DBH.collection(col).onSnapshot(sn=>{fn(sn.docs.map(d=>Object.assign({},d.data(),{rid:d.id})));refreshAll()},()=>{})}catch(e){}}
+
+/* ---------- accounts: private per-user data, profile, sign-in gate ---------- */
+const uDoc=n=>DBH.collection('data/users/'+UID).doc(n);
+const hasCloud=()=>!!(DBH&&UID&&UID!=='guest');
+let PT=0,PB=0,PA=0;
+function syncUi(){const e=$('pf-sync');if(!e)return;
+ const m={saved:['ok','Saved to your account and synced across your devices'],saving:['warn','Saving…'],denied:['warn','Saved on this device only. Ask the admin for contributor access to sync it to your account.'],error:['bad','Could not reach your account storage. Your changes are kept on this device and will retry.'],local:['warn','Local mode: saved on this device only']}[SYNC]||['', ''];
+ e.className='pf-st '+m[0];e.textContent=m[1]}
+function pushSoon(){if(!hasCloud())return;SYNC='saving';syncUi();clearTimeout(PT);PT=setTimeout(pushState,700)}
+async function pushState(){if(PB){PA=1;return}PB=1;
+ try{await uDoc('state').set(stateOf());SYNC='saved'}catch(e){SYNC=(e&&e.code==='invalid_argument')?'denied':'error';if(SYNC==='denied'&&!window.__dn){window.__dn=1;toast('Saved on this device only')}}
+ PB=0;syncUi();if(PA){PA=0;pushSoon()}}
+function applyState(r){DB.done=r.done&&typeof r.done==='object'?r.done:{};DB.gpa=r.gpa&&typeof r.gpa==='object'?r.gpa:{};DB.fg=Array.isArray(r.fg)&&r.fg.length?r.fg.slice(0,8).map(String):null;DB.ts=+r.ts||0;gReload()}
+function readLocal(){try{const c=JSON.parse(localStorage.getItem(lkey())||'null');if(c)applyState(c)}catch(e){}try{const q=JSON.parse(localStorage.getItem(lkey()+':p')||'null');if(q&&typeof q==='object')PROF=q}catch(e){}}
+function watchState(){return new Promise(res=>{let f=0;const done=()=>{if(!f){f=1;res()}};setTimeout(done,4500);
+ try{uDoc('state').onSnapshot(sn=>{if(sn.metadata.hasPendingWrites){done();return}
+  const r=sn.exists?sn.data():null;
+  if(r&&(+r.ts||0)>(DB.ts||0)){applyState(r);try{localStorage.setItem(lkey(),JSON.stringify(stateOf()))}catch(e){}refreshAll();const v=document.querySelector('.v.on');if(v&&v.id==='v-profile')renderProfile()}
+  else if(!r&&(DB.ts||0)>0&&!sn.metadata.fromCache)pushSoon();
+  if(!sn.metadata.fromCache&&SYNC!=='saving'&&SYNC!=='denied'){SYNC='saved';syncUi()}done()},()=>{SYNC='error';done()})}catch(e){done()}})}
+async function loadProfile(){try{const p=await uDoc('profile').get();if(p.exists)PROF=Object.assign({},PROF,p.data())}catch(e){}}
+const dispName=()=>String(PROF.nick||(ME&&ME.name)||'').trim();
+function setAcct(){const n=dispName(),f=n.split(/\s+/)[0]||'',a=$('ac-av');
+ if(ME&&ME.avatarUrl){a.src=ME.avatarUrl;a.hidden=false}else a.hidden=true;
+ $('ac-n').textContent=f||'Profile';$('wl').textContent=f?'Welcome back, '+f:'Welcome to FMAS WEB';
+ if(PROF.year){Y=+PROF.year||1;S=+PROF.sem||1;GK='Y'+Y+'S'+S}}
+function renderProfile(){
+ const a=$('pf-av');if(ME&&ME.avatarUrl){a.src=ME.avatarUrl;a.hidden=false}else a.hidden=true;
+ $('pf-name').textContent=dispName()||'Guest';
+ $('pf-sub').textContent=ME&&ME.name&&PROF.nick&&PROF.nick!==ME.name?ME.name:'';
+ $('pf-role').textContent=OWNER?'Admin':hasCloud()?'Student':'Local mode';
+ const set=(i,v)=>{const e=$(i);if(document.activeElement!==e)e.value=v==null?'':v};
+ set('pf-nick',PROF.nick||'');set('pf-reg',PROF.reg||'');set('pf-batch',PROF.batch||'');set('pf-year',PROF.year||'1');set('pf-sem',PROF.sem||'1');set('pf-goal',PROF.goal||'');
+ const all=Object.values(MODS).flat(),dn=all.filter(m=>DB.done[m]).length,ks=Object.keys(DB.gpa),cr=sum(ks.map(k=>DB.gpa[k].cr)),pts=sum(ks.map(k=>DB.gpa[k].pts));
+ $('pf-stats').innerHTML=[[dn+' / '+all.length,'Modules completed'],[cr?f2(pts/cr):'–','Cumulative GPA'],[ks.length+' / 8','Semesters recorded'],[(DB.fg||[]).length,'Saved graph functions']].map(x=>`<div><b>${esc(x[0])}</b>${x[1]}</div>`).join('');
+ $('pf-exp').hidden=!DLH;syncUi()}
+$('acct').onclick=()=>go('profile');
+$('pf-save').onclick=async()=>{
+ const g=$('pf-goal').value.trim();if(g&&!(+g>=0&&+g<=4)){toast('Target CGPA must be between 0 and 4');return}
+ PROF={nick:$('pf-nick').value.trim().slice(0,40),reg:$('pf-reg').value.trim().slice(0,30),batch:$('pf-batch').value.trim().slice(0,20),year:$('pf-year').value,sem:$('pf-sem').value,goal:g};
+ try{localStorage.setItem(lkey()+':p',JSON.stringify(PROF))}catch(e){}
+ setAcct();renderProfile();
+ if(hasCloud()){try{await uDoc('profile').set(PROF);toast('Profile saved')}catch(e){toast('Saved on this device only')}}else toast('Profile saved on this device')};
+$('pf-exp').onclick=async()=>{if(!DLH)return;try{await DLH.save({filename:'fmas-my-data.json',data:JSON.stringify({profile:PROF,progress:stateOf(),exported:new Date().toISOString()},null,2)})}catch(e){if(e&&e.code!=='declined')toast('Could not save the file here')}};
+let RT=0;$('pf-rst').onclick=e=>{const b=e.currentTarget;
+ if(!RT){RT=setTimeout(()=>{RT=0;b.textContent='Reset my progress'},4000);b.textContent='Tap again to confirm';return}
+ clearTimeout(RT);RT=0;b.textContent='Reset my progress';DB.done={};DB.gpa={};DB.fg=null;save();gReload();renderProfile();toast('Your progress was reset')};
+/* sign-in gate */
+function gateView(k,d){const b=$('gt-b');b.textContent='';const el=(t,txt,c)=>{const x=document.createElement(t);if(txt!=null)x.textContent=txt;if(c)x.className=c;b.appendChild(x);return x};
+ if(k==='loading'){el('div',null,'gt-spin');el('p','Checking your account…')}
+ else if(k==='need'){el('h3','Sign in to continue');el('p','This portal is for signed-in students. Sign in to Claude in this browser, open the link again, and your own progress will be waiting for you.');const r=el('button','I have signed in, try again','btn');r.onclick=()=>location.reload()}
+ else{const im=el('img',null,'gt-av');im.alt='';im.src=ME&&ME.avatarUrl||'';im.hidden=!(ME&&ME.avatarUrl);const n=dispName();el('h3',n?'Welcome back, '+n.split(/\s+/)[0]:'Welcome back');el('p',hasCloud()?'You are signed in. Your progress is private to your account.':'You are using local mode. Your data stays on this device.');const c=el('button','Continue','btn');c.onclick=enter;setTimeout(()=>c.focus(),50)}}
+function enter(){try{sessionStorage.setItem('fmas-in',String(UID))}catch(e){}const g=$('gate');if(!g)return;g.classList.add('out');document.documentElement.classList.remove('gated');setTimeout(()=>g.remove(),600)}
+(async()=>{try{
+ if(!window.claude||!claude.use){rmv();UID='guest';readLocal();setAcct();gReload();SYNC='local';refreshAll();enter();return}
+ const [us,db,as,dl]=await Promise.all([claude.use('user'),claude.use('db'),claude.use('assets'),claude.use('downloads')]);
+ DBH=db;AS=as;DLH=dl;
+ ME=us?await us.me():null;UID=ME&&ME.id||null;
+ OWNER=!!(us&&await us.isOwner());
+ if(!UID||!db){if(!UID){rmv();gateView('need');return}}
+ readLocal();
+ if(db){
+  watch('resources',r=>{RM_.res=r.filter(x=>okU(x.u)&&x.m&&x.t).sort((a,b)=>(a.ts||0)-(b.ts||0))});
+  watch('exams',r=>{RM_.exm=r.filter(x=>x.m&&/^\d{4}-\d{2}-\d{2}$/.test(x.d||''))});
+  watch('drive',r=>{RM_.drv={};r.forEach(x=>{if(okU(x.u))RM_.drv[x.rid]=x.u})});
+  await Promise.all([watchState(),loadProfile()])}
+ else SYNC='local';
+ if(OWNER){VIEWS.push(['admin','Admin']);buildNav();moveInd();buildMore()}else rmv();
+ setAcct();gReload();refreshAll();
+ let again=false;try{again=sessionStorage.getItem('fmas-in')===String(UID)}catch(e){}
+ if(again)enter();else gateView('ready')
+}catch(e){rmv();if(!UID)gateView('need');else gateView('ready')}})();
+authUi();gateView('loading');
+let BOOT=0;const boot=()=>{if(BOOT)return;BOOT=1;try{history.replaceState(null,'',location.pathname+location.search+'#home')}catch(e){}show('home');TR=true;gs()};
+(function(){const sp=$('splash');if(!sp){boot();return}
+ let d=0;const end=()=>{if(d)return;d=1;boot();sp.classList.add('out');document.documentElement.style.overflow='';setTimeout(()=>sp.remove(),900)};
+ document.documentElement.style.overflow='hidden';
+ setTimeout(end,RM?600:2700);sp.addEventListener('click',end);addEventListener('keydown',end,{once:true})})();
+</script></body></html>
+
+</body></html>
